@@ -1,1946 +1,1296 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Agen Event, 31 May 2031. Introducing AgenPhone 1 and AgenAero 1.">
-        <title>Agen Event — 31.05.2031</title>
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-        <style>
-            :root {
-                --ink: #1d1d1f;
-                --muted: #6e6e73;
-                --line: #d2d2d7;
-                --paper: #f5f5f7;
-                --blue: #0071e3;
-                --blue-hover: #0062c4;
-            }
-
-            * { box-sizing: border-box; }
-
-            html { scroll-behavior: smooth; }
-
-            body {
-                margin: 0;
-                overflow-x: hidden;
-                color: var(--ink);
-                font-family: -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
-                -webkit-font-smoothing: antialiased;
-                text-rendering: optimizeLegibility;
-            }
-
-            button,select,input,textarea { font: inherit; }
-
-            a,button,select { -webkit-tap-highlight-color: transparent; }
-
-            ::selection { color: #1d1d1f; background: #cfc7ff; }
-
-            .page[hidden] { display: none !important; }
-
-            /* ── Event banner ── */
-            .event-strip {
-                position: relative;
-                overflow: hidden;
-                color: #fff;
-                background: linear-gradient(100deg,#1c0f38,#5b3ab4 48%,#1e1040);
-            }
-
-            .event-strip:before {
-                content: "";
-                position: absolute;
-                width: 620px;
-                height: 110px;
-                left: 50%;
-                top: -72px;
-                transform: translateX(-50%);
-                border-radius: 50%;
-                background: #ded9ff;
-                filter: blur(40px);
-                opacity: .34;
-                animation: eventGlow 6s ease-in-out infinite;
-                pointer-events: none;
-            }
-
-            .event-inner { position: relative; z-index: 1; }
-
-            .region-select {
-                appearance: none;
-                color: #fff;
-                cursor: pointer;
-                border: 0;
-                background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23fff' fill-opacity='.8' d='m5 6 5-6H0z'/%3E%3C/svg%3E") no-repeat right center;
-                padding: 5px 17px 5px 4px;
-                font-size: 12px;
-                font-weight: 500;
-            }
-
-            .region-select option { background: #171719; color: #fff; }
-
-            .mini-count {
-                font-variant-numeric: tabular-nums;
-                letter-spacing: .04em;
-                color: #e4e0ff;
-            }
-
-            /* ── Global nav ── */
-            .global-nav {
-                height: 48px;
-                color: #f5f5f7;
-                background: rgba(22,22,23,.9);
-                border-bottom: 1px solid rgba(255,255,255,.1);
-                backdrop-filter: blur(18px) saturate(180%);
-                -webkit-backdrop-filter: blur(18px) saturate(180%);
-                position: sticky;
-                top: 0;
-                z-index: 30;
-            }
-
-            .logo {
-                width: 22px;
-                height: 24px;
-                fill: #fff;
-                transition: transform .2s ease;
-                display: block;
-            }
-
-            a:hover > .logo { transform: scale(1.08); }
-
-            .nav-link {
-                color: #f5f5f7;
-                opacity: .84;
-                font-size: 12px;
-                text-decoration: none;
-                transition: opacity .2s ease;
-            }
-
-            .nav-link:hover,.nav-link.current { opacity: 1; }
-
-            .nav-icon {
-                color: #f5f5f7;
-                opacity: .88;
-                text-decoration: none;
-            }
-
-            .nav-icon:hover { opacity: 1; }
-
-            /* ── Event hero ── */
-            .event-hero {
-                min-height: 88vh;
-                position: relative;
-                overflow: hidden;
-                color: #f5f5f7;
-                background: radial-gradient(ellipse 62% 46% at 50% 38%,#7b6ce0 0%,#5b46c9 26%,#2f2470 52%,#150f2e 74%,#05040c 100%);
-            }
-
-            .event-hero:after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background: radial-gradient(ellipse 40% 26% at 50% 40%,rgba(255,255,255,.5),transparent 62%);
-                filter: blur(30px);
-                pointer-events: none;
-            }
-
-            .mark-wrap {
-                position: relative;
-                width: 150px;
-                height: 172px;
-                margin: 0 auto;
-            }
-
-            .mark-wrap svg {
-                position: absolute;
-                inset: 0;
-                width: 100%;
-                height: 100%;
-            }
-
-            .mark-glow {
-                fill: none;
-                stroke: #dfe3ff;
-                stroke-width: 2.4;
-                stroke-linejoin: round;
-                filter: url(#aura);
-                animation: auraPulse 4.5s ease-in-out infinite;
-            }
-
-            .mark-solid {
-                fill: rgba(255,255,255,.9);
-                animation: markFade 1.6s cubic-bezier(.22,1,.36,1) both .8s;
-            }
-
-            .event-title {
-                font-size: clamp(26px,3.3vw,42px);
-                font-weight: 600;
-                line-height: 1.14;
-                letter-spacing: -.028em;
-                max-width: 760px;
-            }
-
-            .timer {
-                display: inline-flex;
-                gap: 9px;
-            }
-
-            .timer-cell {
-                min-width: 74px;
-                padding: 11px 8px 9px;
-                border-radius: 14px;
-                background: rgba(255,255,255,.12);
-                border: 1px solid rgba(255,255,255,.22);
-                backdrop-filter: blur(8px);
-            }
-
-            .timer-cell b {
-                display: block;
-                font-size: clamp(20px,2.4vw,28px);
-                font-weight: 600;
-                letter-spacing: -.03em;
-                font-variant-numeric: tabular-nums;
-                line-height: 1;
-            }
-
-            .timer-cell span {
-                display: block;
-                margin-top: 5px;
-                font-size: 10.5px;
-                letter-spacing: .12em;
-                text-transform: uppercase;
-                color: rgba(255,255,255,.72);
-            }
-
-            .timer-light {
-                background: #fff;
-                border-color: #d2d2d7;
-            }
-
-            .timer-light span { color: #6e6e73; }
-
-            .announce-line {
-                color: rgba(255,255,255,.72);
-                font-size: 13.5px;
-                letter-spacing: -.01em;
-            }
-
-            /* ── Event lineup ── */
-            .lineup-card {
-                position: relative;
-                overflow: hidden;
-                border-radius: 22px;
-                min-height: 430px;
-                display: flex;
-                flex-direction: column;
-                text-decoration: none;
-            }
-
-            .lineup-phone {
-                background: #000;
-                color: #f5f5f7;
-            }
-
-            .lineup-card h3 {
-                font-size: 32px;
-                font-weight: 600;
-                letter-spacing: -.04em;
-            }
-
-            .eyebrow {
-                font-size: 12.5px;
-                font-weight: 600;
-                letter-spacing: .02em;
-            }
-
-            .tile-link {
-                color: #2997ff;
-                font-size: 17px;
-            }
-
-            .tile-link:hover { text-decoration: underline; }
-
-            /* ── AgenPhone page ── */
-            .product-nav {
-                height: 52px;
-                position: sticky;
-                top: 48px;
-                z-index: 20;
-                background: rgba(255,255,255,.82);
-                border-bottom: 1px solid rgba(0,0,0,.08);
-                backdrop-filter: blur(18px) saturate(180%);
-                -webkit-backdrop-filter: blur(18px) saturate(180%);
-            }
-
-            .small-link {
-                font-size: 12.5px;
-                color: inherit;
-                opacity: .82;
-                text-decoration: none;
-            }
-
-            .small-link:hover { opacity: 1; }
-
-            .phone-hero {
-                min-height: 820px;
-                position: relative;
-                overflow: hidden;
-                color: #f5f5f7;
-                background: radial-gradient(ellipse 70% 44% at 50% 36%,rgba(146,113,255,.56),rgba(84,50,178,.16) 50%,transparent 74%),linear-gradient(#0f0f14,#030304 78%,#000);
-            }
-
-            .phone-stage {
-                position: absolute;
-                left: 50%;
-                bottom: -96px;
-                width: min(1040px,116vw);
-                height: 566px;
-                transform: translateX(-50%);
-                perspective: 1500px;
-            }
-
-            .floor {
-                position: absolute;
-                bottom: 52px;
-                left: 50%;
-                width: 540px;
-                height: 118px;
-                transform: translateX(-50%);
-                border-radius: 50%;
-                background: rgba(0,0,0,.82);
-                filter: blur(26px);
-            }
-
-            .device {
-                position: absolute;
-                width: 278px;
-                height: 568px;
-                border-radius: 49px;
-                background: linear-gradient(135deg,#595862 0%,#25252b 5%,#101012 18%,#09090b 76%,#4b4a53 100%);
-                box-shadow: inset 1px 0 1px rgba(255,255,255,.34),inset -1px 0 1px rgba(255,255,255,.14),0 46px 70px rgba(0,0,0,.58);
-            }
-
-            .device:before {
-                content: "";
-                position: absolute;
-                inset: 2px;
-                border: 1px solid rgba(255,255,255,.16);
-                border-radius: 47px;
-            }
-
-            .device.a {
-                left: calc(50% - 222px);
-                bottom: 12px;
-                z-index: 1;
-                padding: 9px;
-                transform: rotateY(24deg) rotateZ(-4deg);
-                animation: bobA 7s ease-in-out infinite;
-            }
-
-            .device.b {
-                left: calc(50% - 34px);
-                bottom: 0;
-                z-index: 2;
-                transform: rotateY(-13deg) rotateZ(3deg);
-                animation: bobB 7s ease-in-out infinite .2s;
-            }
-
-            .screen {
-                position: relative;
-                height: 100%;
-                overflow: hidden;
-                border-radius: 41px;
-                background: radial-gradient(ellipse 78% 45% at 6% 10%,#075bfa 0%,transparent 54%),radial-gradient(ellipse 100% 42% at 92% 50%,#a300d2 0%,transparent 51%),radial-gradient(ellipse 90% 38% at 0% 97%,#ff3a3f 0%,transparent 56%),linear-gradient(155deg,#01052c,#05000e 46%,#120020 72%,#060215);
-            }
-
-            .screen:before {
-                content: "";
-                position: absolute;
-                inset: -10%;
-                transform: rotate(-25deg) scale(1.5);
-                background: radial-gradient(ellipse 98% 2px at 50% 25%,rgba(91,186,255,.9),transparent 56%),radial-gradient(ellipse 98% 2px at 55% 48%,rgba(253,173,255,.83),transparent 58%),radial-gradient(ellipse 110% 2px at 44% 74%,rgba(255,140,151,.9),transparent 55%);
-            }
-
-            .screen:after {
-                content: "";
-                position: absolute;
-                top: 14px;
-                left: 50%;
-                width: 88px;
-                height: 24px;
-                transform: translateX(-50%);
-                border-radius: 16px;
-                background: #020203;
-            }
-
-            .back-surface {
-                position: absolute;
-                inset: 0;
-                overflow: hidden;
-                border-radius: inherit;
-                background: linear-gradient(145deg,#383840,#16161b 10%,#0b0b0e 47%,#111116 79%,#484750);
-            }
-
-            .back-surface:after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background: linear-gradient(116deg,rgba(255,255,255,.16),transparent 12%,transparent 76%,rgba(255,255,255,.1));
-            }
-
-            .camera {
-                position: absolute;
-                z-index: 2;
-                top: 24px;
-                left: 20px;
-                width: 111px;
-                height: 199px;
-                border: 1px solid rgba(255,255,255,.12);
-                border-radius: 31px;
-                background: linear-gradient(150deg,#3c3b44,#141419 58%,#26262d);
-                box-shadow: inset 1px 1px 2px rgba(255,255,255,.1),0 9px 20px rgba(0,0,0,.5);
-            }
-
-            .lens {
-                position: absolute;
-                left: 23px;
-                width: 64px;
-                height: 64px;
-                border: 2px solid #292832;
-                border-radius: 50%;
-                background: radial-gradient(circle at 33% 30%,#7196d9,#18254a 9%,#05060c 35%,#1d1e27 57%,#5a5963 68%,#17171c 76%,#35343e);
-                box-shadow: 0 0 0 1px rgba(255,255,255,.18),0 4px 11px rgba(0,0,0,.65),inset 0 0 11px #000;
-            }
-
-            .lens:after {
-                content: "";
-                position: absolute;
-                top: 15px;
-                left: 17px;
-                width: 8px;
-                height: 8px;
-                border-radius: 50%;
-                background: rgba(214,234,255,.8);
-                filter: blur(1px);
-            }
-
-            .lens-1 { top: 16px; }
-
-            .lens-2 { top: 104px; }
-
-            .flash {
-                position: absolute;
-                top: 42px;
-                left: 126px;
-                width: 15px;
-                height: 15px;
-                border-radius: 50%;
-                background: radial-gradient(circle at 35% 35%,#fff,#fff8cc 35%,#bdbcc4);
-                box-shadow: 0 0 13px rgba(255,255,255,.7);
-            }
-
-            .device-logo {
-                position: absolute;
-                z-index: 2;
-                left: 50%;
-                top: 53%;
-                transform: translate(-50%,-50%);
-                text-align: center;
-                color: #d0cdd9;
-                font-weight: 600;
-                letter-spacing: -.07em;
-                text-shadow: 0 3px 20px rgba(255,255,255,.18);
-            }
-
-            .device-logo b {
-                display: block;
-                font-size: 70px;
-                line-height: .74;
-            }
-
-            .device-logo span {
-                display: block;
-                margin-top: 8px;
-                font-size: 19px;
-                font-weight: 500;
-                letter-spacing: -.04em;
-            }
-
-            .heading-xl {
-                font-size: clamp(40px,5.4vw,66px);
-                font-weight: 650;
-                letter-spacing: -.055em;
-                line-height: 1.03;
-            }
-
-            .copy-lg {
-                color: var(--muted);
-                font-size: clamp(18px,2vw,22px);
-                line-height: 1.3;
-                letter-spacing: -.028em;
-            }
-
-            .edge-story {
-                overflow: hidden;
-                color: #f5f5f7;
-                background: radial-gradient(ellipse 50% 70% at 72% 50%,rgba(121,78,255,.34),transparent 66%),#000;
-            }
-
-            .profile {
-                width: min(430px,86vw);
-                height: 74px;
-                border-radius: 60px;
-                position: relative;
-                background: linear-gradient(180deg,#4a4a55,#191920 18%,#0b0b0f 50%,#1d1d25 82%,#565662);
-                box-shadow: 0 30px 60px -15px rgba(120,86,255,.45),inset 0 1px 1px rgba(255,255,255,.4);
-            }
-
-            .profile:before {
-                content: "";
-                position: absolute;
-                left: 34px;
-                right: 34px;
-                top: 50%;
-                height: 1px;
-                background: rgba(255,255,255,.26);
-            }
-
-            .camera-story {
-                min-height: 760px;
-                position: relative;
-                overflow: hidden;
-                background: radial-gradient(circle at 66% 46%,rgba(153,113,255,.76),rgba(103,58,211,.45) 22%,transparent 50%),linear-gradient(145deg,#e4e1ff,#9370e9 47%,#34225e);
-            }
-
-            .camera-disc {
-                position: absolute;
-                right: max(-30px,calc((100vw - 1160px)/2));
-                bottom: -140px;
-                width: min(560px,92vw);
-                aspect-ratio: 1;
-                border-radius: 50%;
-                background: radial-gradient(circle at 45% 38%,#85c7ff,#243c75 10%,#080a11 32%,#11101b 56%,#6a4ab9 73%,#cebfff);
-                box-shadow: inset 35px 20px 70px rgba(255,255,255,.32),inset -25px -30px 50px #06050c,0 36px 80px rgba(37,15,77,.4);
-            }
-
-            .camera-disc:after {
-                content: "";
-                position: absolute;
-                inset: 20%;
-                border-radius: 50%;
-                background: radial-gradient(circle at 35% 25%,#5d9cff,#071334 26%,#000 60%);
-                box-shadow: 0 0 0 9px #24232c,0 0 0 11px rgba(255,255,255,.26),0 0 80px rgba(122,90,255,.75);
-            }
-
-            .spec-row { border-top: 1px solid var(--line); }
-
-            .spec-row:last-child { border-bottom: 1px solid var(--line); }
-
-            .reveal {
-                opacity: 0;
-                transform: translateY(28px);
-                transition: opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);
-            }
-
-            .reveal.on {
-                opacity: 1;
-                transform: none;
-            }
-
-            .blue-link {
-                color: #2997ff;
-                font-size: 19px;
-                letter-spacing: -.025em;
-                text-decoration: none;
-            }
-
-            .blue-link:hover { text-decoration: underline; }
-
-            .blue-link .arrow {
-                display: inline-block;
-                margin-left: 3px;
-                transition: transform .2s ease;
-            }
-
-            .blue-link:hover .arrow { transform: translateX(3px); }
-
-            .footer {
-                background: var(--paper);
-                color: var(--muted);
-                font-size: 12px;
-            }
-
-            .footer a { color: #424245; }
-
-            .footer a:hover { text-decoration: underline; }
-
-            .footer-button {
-                padding: 0;
-                border: 0;
-                color: #424245;
-                background: transparent;
-                cursor: pointer;
-            }
-
-            .footer-button:hover { text-decoration: underline; }
-
-            .legal-backdrop {
-                position: fixed;
-                inset: 0;
-                z-index: 70;
-                display: grid;
-                place-items: center;
-                padding: 20px;
-                background: rgba(0,0,0,.42);
-                backdrop-filter: blur(11px);
-                -webkit-backdrop-filter: blur(11px);
-                opacity: 0;
-                pointer-events: none;
-                transition: opacity .25s ease;
-            }
-
-            .legal-backdrop.open {
-                opacity: 1;
-                pointer-events: auto;
-            }
-
-            .legal-panel {
-                width: min(100%,570px);
-                max-height: min(78vh,680px);
-                overflow: auto;
-                padding: 30px;
-                border-radius: 20px;
-                background: #fff;
-                box-shadow: 0 30px 80px rgba(0,0,0,.32);
-                transform: translateY(12px) scale(.98);
-                transition: transform .3s cubic-bezier(.22,1,.36,1);
-            }
-
-            .legal-backdrop.open .legal-panel { transform: none; }
-
-            .legal-close {
-                width: 32px;
-                height: 32px;
-                display: grid;
-                place-items: center;
-                border: 0;
-                border-radius: 50%;
-                background: #f5f5f7;
-                color: #1d1d1f;
-                cursor: pointer;
-            }
-
-            .legal-close:hover { background: #e8e8ed; }
-
-            /* ══ STORE PAGE (eigene volle Seite) ══ */
-            .store-strip {
-                color: #fff;
-                padding: 26px 20px 28px;
-                text-align: center;
-                background: linear-gradient(100deg,#1c0f38,#5b3ab4 48%,#1e1040);
-            }
-
-            .store-strip p {
-                margin: 0;
-                font-size: 15px;
-                color: rgba(255,255,255,.85);
-            }
-
-            .store-strip .timer { margin-top: 14px; }
-
-            .store-strip .timer-cell { min-width: 66px; }
-
-            .store-strip .timer-cell b { font-size: 22px; }
-
-            .store-back {
-                max-width: 1080px;
-                margin: 0 auto;
-                padding: 22px 20px 0;
-                font-size: 13px;
-                color: var(--muted);
-            }
-
-            .store-wrap {
-                max-width: 1080px;
-                margin: 0 auto;
-                padding: 28px 20px 90px;
-                display: grid;
-                gap: 40px;
-            }
-
-            @media (min-width: 900px) {
-                .store-wrap { grid-template-columns: 1fr 340px; align-items: start; }
-                .store-aside { position: sticky; top: 110px; }
-            }
-
-            .store-wrap h1 {
-                font-size: clamp(34px,4.6vw,52px);
-                font-weight: 650;
-                letter-spacing: -.04em;
-                line-height: 1.05;
-                margin: 0 0 8px;
-            }
-
-            .soft { color: #86868b; }
-
-            .store-kicker {
-                font-size: 15px;
-                color: var(--muted);
-                margin: 0 0 26px;
-            }
-
-            .store-preview {
-                background: var(--paper);
-                border-radius: 22px;
-                height: 380px;
-                display: grid;
-                place-items: center;
-                margin-bottom: 36px;
-                overflow: hidden;
-            }
-
-            .pv-phone {
-                width: 190px;
-                height: 380px;
-                border-radius: 36px;
-                position: relative;
-                background: linear-gradient(135deg,#595862 0%,#25252b 6%,#101012 22%,#09090b 76%,#4b4a53 100%);
-                box-shadow: inset 1px 0 1px rgba(255,255,255,.3),0 30px 50px rgba(0,0,0,.25);
-            }
-
-            .pv-phone:before {
-                content: "";
-                position: absolute;
-                inset: 6px;
-                border-radius: 31px;
-                background: linear-gradient(155deg,#01052c,#05000e 46%,#120020 72%,#060215);
-            }
-
-            .pv-cams {
-                position: absolute;
-                top: 20px;
-                left: 18px;
-                width: 64px;
-                height: 118px;
-                border-radius: 22px;
-                background: linear-gradient(150deg,#3c3b44,#141419 58%,#26262d);
-                z-index: 2;
-            }
-
-            .pv-cams i {
-                position: absolute;
-                left: 15px;
-                width: 34px;
-                height: 34px;
-                border-radius: 50%;
-                border: 2px solid #292832;
-                background: radial-gradient(circle at 33% 30%,#7196d9,#05060c 40%,#1d1e27);
-            }
-
-            .pv-cams i:nth-child(1) { top: 10px; }
-
-            .pv-cams i:nth-child(2) { top: 62px; }
-
-            .pv-brand {
-                position: absolute;
-                inset: 0;
-                display: grid;
-                place-items: center;
-                z-index: 2;
-                color: #d0cdd9;
-                font-size: 44px;
-                font-weight: 600;
-                letter-spacing: -.06em;
-                padding-top: 90px;
-            }
-
-            .step {
-                padding: 28px 0;
-                border-top: 1px solid var(--line);
-            }
-
-            .step:first-of-type {
-                border-top: 0;
-                padding-top: 0;
-            }
-
-            .step h2 {
-                font-size: 24px;
-                font-weight: 600;
-                letter-spacing: -.02em;
-                margin: 0 0 4px;
-            }
-
-            .step .hint {
-                font-size: 14px;
-                color: var(--muted);
-                margin: 0 0 14px;
-                line-height: 1.5;
-            }
-
-            .card-opt {
-                position: relative;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 16px;
-                padding: 16px 18px;
-                margin-top: 10px;
-                border: 1px solid var(--line);
-                border-radius: 16px;
-                cursor: pointer;
-                background: #fff;
-                transition: border-color .2s ease, box-shadow .2s ease;
-            }
-
-            .card-opt:hover { border-color: #86868b; }
-
-            .card-opt input {
-                position: absolute;
-                opacity: 0;
-                pointer-events: none;
-            }
-
-            .card-opt:has(input:checked) {
-                border-color: var(--blue);
-                box-shadow: inset 0 0 0 1px var(--blue);
-            }
-
-            .card-opt .name {
-                font-size: 17px;
-                font-weight: 500;
-                letter-spacing: -.01em;
-            }
-
-            .card-opt .sub {
-                display: block;
-                font-size: 13px;
-                color: var(--muted);
-                margin-top: 3px;
-            }
-
-            .card-opt .price {
-                text-align: right;
-                font-size: 14px;
-                white-space: nowrap;
-            }
-
-            .card-opt .price b {
-                display: block;
-                font-size: 16px;
-                font-weight: 500;
-            }
-
-            .card-opt .price small {
-                color: var(--muted);
-                font-size: 12px;
-            }
-
-            .radio-dot {
-                width: 20px;
-                height: 20px;
-                border-radius: 50%;
-                border: 1.5px solid #86868b;
-                flex-shrink: 0;
-                display: grid;
-                place-items: center;
-            }
-
-            .card-opt:has(input:checked) .radio-dot { border-color: var(--blue); }
-
-            .card-opt:has(input:checked) .radio-dot::after {
-                content: "";
-                width: 10px;
-                height: 10px;
-                border-radius: 50%;
-                background: var(--blue);
-            }
-
-            .field-row {
-                display: grid;
-                gap: 12px;
-                margin-top: 14px;
-            }
-
-            @media (min-width: 600px) {
-                .field-row.two { grid-template-columns: 1fr 1fr; }
-            }
-
-            .field-label {
-                display: block;
-                font-size: 13px;
-                color: var(--muted);
-            }
-
-            .field {
-                display: block;
-                width: 100%;
-                margin-top: 6px;
-                padding: 12px 14px;
-                border: 1px solid #86868b;
-                border-radius: 12px;
-                background: #fff;
-                font-size: 15px;
-                color: var(--ink);
-                outline: none;
-            }
-
-            .field:focus {
-                border-color: var(--blue);
-                box-shadow: 0 0 0 3px rgba(0,113,227,.2);
-            }
-
-            .hidden-block { display: none; }
-
-            .hidden-block.show { display: block; }
-
-            .sum {
-                background: var(--paper);
-                border-radius: 22px;
-                padding: 24px;
-            }
-
-            .sum h3 {
-                font-size: 17px;
-                font-weight: 600;
-                margin: 0 0 4px;
-            }
-
-            .sum .model {
-                font-size: 14px;
-                color: var(--muted);
-                margin: 0 0 14px;
-            }
-
-            .sum .big {
-                font-size: 28px;
-                font-weight: 600;
-                letter-spacing: -.02em;
-                margin: 6px 0 2px;
-            }
-
-            .sum .rate {
-                font-size: 14px;
-                margin: 4px 0 0;
-            }
-
-            .sum .line {
-                display: flex;
-                justify-content: space-between;
-                gap: 12px;
-                padding: 9px 0;
-                font-size: 14px;
-                border-bottom: 1px solid var(--line);
-            }
-
-            .sum .line.total {
-                font-size: 17px;
-                font-weight: 600;
-                border-bottom: 0;
-                padding-top: 14px;
-            }
-
-            .pickup {
-                margin-top: 16px;
-                padding: 12px 14px;
-                border-radius: 12px;
-                background: #fff;
-                font-size: 13px;
-                line-height: 1.5;
-                color: #424245;
-            }
-
-            .pickup strong { color: var(--ink); }
-
-            .btn {
-                display: block;
-                width: 100%;
-                margin-top: 18px;
-                padding: 14px;
-                border: 0;
-                border-radius: 999px;
-                background: var(--blue);
-                color: #fff;
-                font-size: 16px;
-                font-weight: 500;
-                cursor: pointer;
-            }
-
-            .btn:hover { background: var(--blue-hover); }
-
-            .fine {
-                font-size: 11.5px;
-                line-height: 1.5;
-                color: var(--muted);
-                margin: 12px 0 0;
-            }
-
-            .ok-box {
-                display: none;
-                margin-top: 16px;
-                padding: 16px 18px;
-                border-radius: 14px;
-                background: #eef6f0;
-                color: #14532d;
-                font-size: 14px;
-                line-height: 1.5;
-                border: 1px solid #b7dfc3;
-            }
-
-            .ok-box.show { display: block; }
-
-            /* ── Store / product sections below ── */
-            .product-section-tail {
-                background: #fff;
-            }
-
-            @keyframes eventGlow {
-                0%,100% { transform: translateX(-50%) scale(.92); opacity: .26; }
-                50% { transform: translateX(-50%) scale(1.12); opacity: .46; }
-            }
-
-            @keyframes auraPulse {
-                0%,100% { opacity: .55; }
-                50% { opacity: 1; }
-            }
-
-            @keyframes markFade {
-                from { opacity: 0; transform: scale(.94); }
-                to { opacity: 1; transform: scale(1); }
-            }
-
-            @keyframes bobA {
-                0%,100% { margin-bottom: 0; }
-                50% { margin-bottom: 13px; }
-            }
-
-            @keyframes bobB {
-                0%,100% { margin-bottom: 0; }
-                50% { margin-bottom: 16px; }
-            }
-
-            @media (max-width: 767px) {
-                .event-hero { min-height: 78vh; }
-                .mark-wrap { width: 110px; height: 128px; }
-                .timer-cell { min-width: 62px; }
-                .banner-extra { display: none; }
-                .phone-hero { min-height: 740px; }
-                .phone-stage { width: 680px; height: 440px; bottom: -64px; }
-                .device { width: 212px; height: 436px; border-radius: 38px; }
-                .device:before { border-radius: 36px; }
-                .device.a { left: calc(50% - 182px); padding: 7px; }
-                .device.b { left: calc(50% - 8px); }
-                .screen { border-radius: 31px; }
-                .camera { top: 17px; left: 15px; transform: scale(.76); transform-origin: top left; }
-                .device-logo b { font-size: 54px; }
-                .device-logo span { font-size: 15px; }
-                .floor { width: 380px; bottom: 22px; }
-                .camera-story { min-height: 640px; }
-                .camera-disc { right: -92px; bottom: -56px; }
-            }
-        </style>
-    </head>
-    <body>
-        <!-- ══ Event banner ══ -->
-        <div class="event-strip">
-            <div class="event-inner max-w-[980px] mx-auto h-[38px] px-5 flex items-center justify-between gap-4 text-[12px]">
-                <a href="#event" class="flex min-w-0 items-center gap-2.5 text-white hover:opacity-85" style="text-decoration:none">
-                    <span class="font-semibold tracking-[.16em] text-[10px] text-[#e2ddff] whitespace-nowrap">AGEN EVENT</span>
-                    <span class="w-px h-3 bg-white/35"></span>
-                    <span class="font-medium truncate" data-i18n="banner_date">31.05.2031. See what is next.</span>
-                    <span class="banner-extra mini-count whitespace-nowrap" id="bannerCount">—</span>
-                </a>
-                <select class="region-select shrink-0" id="languageSelect" aria-label="Language">
-                    <option value="en">EN</option>
-                    <option value="de">DE</option>
-                    <option value="tr">TR</option>
-                </select>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Agen Event, 31 May 2031. Introducing AgenPhone 1, AgenTab and AgenAero 1.">
+<title>Agen — Event & Store</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  :root {
+    --ink: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7; --paper: #f5f5f7;
+    --blue: #0071e3; --blue-hover: #0062c4; --ease: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; overflow-x: hidden; color: var(--ink);
+    font-family: -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  button, input, select, textarea { font: inherit; }
+  a, button, select { -webkit-tap-highlight-color: transparent; }
+  ::selection { color: #1d1d1f; background: #cfc7ff; }
+  .page[hidden] { display: none !important; }
+  a { text-decoration: none; }
+
+  /* ── Countdown strip (top of homepage) ── */
+  .top-strip {
+    position: relative; overflow: hidden; color: #fff; text-align: center;
+    padding: 22px 20px 24px;
+    background: linear-gradient(100deg,#1c0f38,#5b3ab4 48%,#1e1040,#5b3ab4);
+    background-size: 220% 100%;
+    animation: stripDrift 14s ease-in-out infinite;
+  }
+  .top-strip::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%);
+    transform: translateX(-100%); animation: sheen 4.5s var(--ease) infinite;
+  }
+  .top-strip p { margin: 0; position: relative; z-index: 1; font-size: 15px; color: rgba(255,255,255,.88); }
+  .top-strip .timer { margin-top: 12px; position: relative; z-index: 1; }
+  .top-strip .timer-cell { min-width: 66px; }
+  .top-strip .timer-cell b { font-size: 22px; }
+
+  /* ── Timer ── */
+  .timer { display: inline-flex; gap: 9px; }
+  .timer-cell {
+    min-width: 74px; padding: 11px 8px 9px; border-radius: 14px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+    backdrop-filter: blur(8px); transition: transform .3s var(--ease);
+  }
+  .timer-cell:hover { transform: translateY(-2px); }
+  .timer-cell b {
+    display: block; font-size: clamp(20px,2.4vw,28px); font-weight: 600;
+    letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1;
+  }
+  .timer-cell span {
+    display: block; margin-top: 5px; font-size: 10.5px; letter-spacing: .12em;
+    text-transform: uppercase; color: rgba(255,255,255,.72);
+  }
+  .timer-cell.tick b { animation: tickPulse .5s var(--ease); }
+
+  /* ── Global nav ── */
+  .global-nav {
+    height: 48px; color: #f5f5f7; background: rgba(22,22,23,.9);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+    position: sticky; top: 0; z-index: 30;
+  }
+  .logo { width: 22px; height: 24px; fill: #fff; transition: transform .3s var(--ease); display: block; }
+  a:hover > .logo { transform: scale(1.1) rotate(-4deg); }
+  .nav-link {
+    color: #f5f5f7; opacity: .84; font-size: 12px; position: relative;
+    transition: opacity .25s ease;
+  }
+  .nav-link::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px;
+    background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+  }
+  .nav-link:hover, .nav-link.current { opacity: 1; }
+  .nav-link:hover::after, .nav-link.current::after { transform: scaleX(1); }
+  .nav-icon { color: #f5f5f7; opacity: .88; transition: opacity .2s, transform .3s var(--ease); }
+  .nav-icon:hover { opacity: 1; transform: scale(1.1); }
+  .region-select {
+    appearance: none; color: #fff; cursor: pointer; border: 0; background: transparent;
+    font-size: 12px; font-weight: 500; padding: 4px 4px;
+  }
+  .region-select option { background: #171719; color: #fff; }
+  #searchPanel { top: 100%; }
+
+  /* ── Shared hero / sections ── */
+  .heading-xl {
+    font-size: clamp(40px,5.4vw,66px); font-weight: 650;
+    letter-spacing: -.055em; line-height: 1.03;
+  }
+  .copy-lg { color: var(--muted); font-size: clamp(18px,2vw,22px); line-height: 1.3; letter-spacing: -.028em; }
+  .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+  .blue-link { color: #2997ff; font-size: 19px; letter-spacing: -.025em; }
+  .blue-link:hover { text-decoration: underline; }
+  .blue-link .arrow { display: inline-block; margin-left: 3px; transition: transform .3s var(--ease); }
+  .blue-link:hover .arrow { transform: translateX(4px); }
+  .soft { color: #86868b; }
+
+  .reveal {
+    opacity: 0; transform: translateY(28px) scale(.99); filter: blur(4px);
+    transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease);
+  }
+  .reveal.on { opacity: 1; transform: none; filter: none; }
+  .reveal-d1 { transition-delay: .12s; }
+  .reveal-d2 { transition-delay: .24s; }
+
+  /* ── Event hero ── */
+  .event-hero {
+    min-height: 88vh; position: relative; overflow: hidden; color: #f5f5f7;
+    background: radial-gradient(ellipse 62% 46% at 50% 38%,#7b6ce0 0%,#5b46c9 26%,#2f2470 52%,#150f2e 74%,#05040c 100%);
+  }
+  .event-hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 40% 26% at 50% 40%,rgba(255,255,255,.5),transparent 62%);
+    filter: blur(30px); animation: eventGlow 6s ease-in-out infinite;
+  }
+  .mark-wrap { position: relative; width: 150px; height: 172px; margin: 0 auto; }
+  .mark-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mark-glow {
+    fill: none; stroke: #dfe3ff; stroke-width: 2.4; stroke-linejoin: round;
+    filter: url(#aura); animation: auraPulse 4.5s ease-in-out infinite;
+  }
+  .mark-solid { fill: rgba(255,255,255,.9); animation: markFade 1.6s var(--ease) both .8s; }
+  .event-title {
+    font-size: clamp(26px,3.3vw,42px); font-weight: 600; line-height: 1.14;
+    letter-spacing: -.028em; max-width: 760px;
+  }
+  .announce-line { color: rgba(255,255,255,.72); font-size: 13.5px; letter-spacing: -.01em; }
+
+  /* ── Lineup cards ── */
+  .lineup-card {
+    position: relative; overflow: hidden; border-radius: 22px; min-height: 430px;
+    display: flex; flex-direction: column; color: #f5f5f7;
+    transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+  }
+  .lineup-card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -20px rgba(120,86,255,.45); }
+  .lineup-card h3 { font-size: 32px; font-weight: 600; letter-spacing: -.04em; margin: 0; }
+  .lineup-card .tile-link { color: #2997ff; font-size: 17px; margin-top: 24px; }
+  .lineup-card:hover .tile-link .arrow { transform: translateX(4px); }
+  .tile-link .arrow { display: inline-block; transition: transform .3s var(--ease); }
+  .float-a { animation: floatA 6s ease-in-out infinite; }
+  .float-b { animation: floatB 7s ease-in-out infinite; }
+
+  /* ── Product pages ── */
+  .product-nav {
+    height: 52px; position: sticky; top: 48px; z-index: 20;
+    background: rgba(255,255,255,.82); border-bottom: 1px solid rgba(0,0,0,.08);
+    backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+  }
+  .small-link { font-size: 12.5px; color: inherit; opacity: .82; transition: opacity .2s; }
+  .small-link:hover { opacity: 1; }
+  .phone-hero {
+    min-height: 820px; position: relative; overflow: hidden; color: #f5f5f7;
+    background: radial-gradient(ellipse 70% 44% at 50% 36%,rgba(146,113,255,.56),rgba(84,50,178,.16) 50%,transparent 74%),linear-gradient(#0f0f14,#030304 78%,#000);
+  }
+  .phone-stage {
+    position: absolute; left: 50%; bottom: -96px; width: min(1040px,116vw); height: 566px;
+    transform: translateX(-50%); perspective: 1500px;
+  }
+  .floor {
+    position: absolute; bottom: 52px; left: 50%; width: 540px; height: 118px;
+    transform: translateX(-50%); border-radius: 50%; background: rgba(0,0,0,.82); filter: blur(26px);
+  }
+  .device {
+    position: absolute; width: 278px; height: 568px; border-radius: 49px;
+    background: linear-gradient(135deg,#595862 0%,#25252b 5%,#101012 18%,#09090b 76%,#4b4a53 100%);
+    box-shadow: inset 1px 0 1px rgba(255,255,255,.34),inset -1px 0 1px rgba(255,255,255,.14),0 46px 70px rgba(0,0,0,.58);
+  }
+  .device:before {
+    content: ""; position: absolute; inset: 2px;
+    border: 1px solid rgba(255,255,255,.16); border-radius: 47px;
+  }
+  .device.a { left: calc(50% - 222px); bottom: 12px; z-index: 1; padding: 9px; transform: rotateY(24deg) rotateZ(-4deg); animation: bobA 7s ease-in-out infinite; }
+  .device.b { left: calc(50% - 34px); bottom: 0; z-index: 2; transform: rotateY(-13deg) rotateZ(3deg); animation: bobB 7s ease-in-out infinite .2s; }
+  .screen {
+    position: relative; height: 100%; overflow: hidden; border-radius: 41px;
+    background: radial-gradient(ellipse 78% 45% at 6% 10%,#075bfa 0%,transparent 54%),radial-gradient(ellipse 100% 42% at 92% 50%,#a300d2 0%,transparent 51%),radial-gradient(ellipse 90% 38% at 0% 97%,#ff3a3f 0%,transparent 56%),linear-gradient(155deg,#01052c,#05000e 46%,#120020 72%,#060215);
+  }
+  .back-surface {
+    position: absolute; inset: 0; overflow: hidden; border-radius: inherit;
+    background: linear-gradient(145deg,#383840,#16161b 10%,#0b0b0e 47%,#111116 79%,#484750);
+  }
+  .camera {
+    position: absolute; z-index: 2; top: 24px; left: 20px; width: 111px; height: 199px;
+    border: 1px solid rgba(255,255,255,.12); border-radius: 31px;
+    background: linear-gradient(150deg,#3c3b44,#141419 58%,#26262d);
+    box-shadow: inset 1px 1px 2px rgba(255,255,255,.1),0 9px 20px rgba(0,0,0,.5);
+  }
+  .lens {
+    position: absolute; left: 23px; width: 64px; height: 64px; border: 2px solid #292832; border-radius: 50%;
+    background: radial-gradient(circle at 33% 30%,#7196d9,#18254a 9%,#05060c 35%,#1d1e27 57%,#5a5963 68%,#17171c 76%,#35343e);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.18),0 4px 11px rgba(0,0,0,.65),inset 0 0 11px #000;
+  }
+  .lens-1 { top: 16px; } .lens-2 { top: 104px; }
+  .flash {
+    position: absolute; top: 42px; left: 126px; width: 15px; height: 15px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%,#fff,#fff8cc 35%,#bdbcc4); box-shadow: 0 0 13px rgba(255,255,255,.7);
+  }
+  .device-logo {
+    position: absolute; z-index: 2; left: 50%; top: 53%; transform: translate(-50%,-50%);
+    text-align: center; color: #d0cdd9; font-weight: 600; letter-spacing: -.07em;
+    text-shadow: 0 3px 20px rgba(255,255,255,.18);
+  }
+  .device-logo b { display: block; font-size: 70px; line-height: .74; }
+  .device-logo span { display: block; margin-top: 8px; font-size: 19px; font-weight: 500; letter-spacing: -.04em; }
+
+  /* Tablet (CSS-Gerät) */
+  .tablet-stage { position: relative; height: 420px; display: grid; place-items: center; perspective: 1400px; }
+  .tablet {
+    width: min(520px, 86vw); height: 340px; border-radius: 40px; padding: 14px; position: relative;
+    background: linear-gradient(135deg,#6a6b75 0%,#2a2a31 8%,#111114 40%,#0b0b0e 80%,#55555f 100%);
+    box-shadow: inset 1px 0 1px rgba(255,255,255,.3), 0 50px 80px rgba(0,0,0,.5);
+    transform: rotateX(8deg) rotateY(-14deg) rotateZ(2deg);
+    animation: tabletFloat 8s ease-in-out infinite;
+  }
+  .tablet-screen {
+    width: 100%; height: 100%; border-radius: 28px; position: relative; overflow: hidden;
+    background: radial-gradient(ellipse 80% 50% at 10% 15%,#0a6cff 0%,transparent 55%),radial-gradient(ellipse 90% 45% at 90% 85%,#b400e6 0%,transparent 55%),linear-gradient(160deg,#050a2e,#0a0418 60%,#150427);
+  }
+  .tablet-screen::after {
+    content: ""; position: absolute; inset: -20%;
+    background: radial-gradient(ellipse 60% 2px at 40% 35%,rgba(120,200,255,.9),transparent 60%),radial-gradient(ellipse 60% 2px at 60% 62%,rgba(255,170,250,.85),transparent 60%);
+    transform: rotate(-20deg); animation: sheen 6s var(--ease) infinite;
+  }
+  .tablet-logo { position: absolute; inset: 0; display: grid; place-items: center; z-index: 2; color: #d0cdd9; font-weight: 600; letter-spacing: -.06em; font-size: 58px; }
+  .tablet-logo small { display: block; font-size: 16px; letter-spacing: -.02em; font-weight: 500; text-align: center; margin-top: -10px; }
+
+  .spec-row { border-top: 1px solid var(--line); transition: background .3s ease; }
+  .spec-row:last-child { border-bottom: 1px solid var(--line); }
+  .spec-row:hover { background: rgba(0,0,0,.015); }
+
+  .edge-story { overflow: hidden; color: #f5f5f7; background: radial-gradient(ellipse 50% 70% at 72% 50%,rgba(121,78,255,.34),transparent 66%),#000; }
+  .profile {
+    width: min(430px,86vw); height: 74px; border-radius: 60px; position: relative;
+    background: linear-gradient(180deg,#4a4a55,#191920 18%,#0b0b0f 50%,#1d1d25 82%,#565662);
+    box-shadow: 0 30px 60px -15px rgba(120,86,255,.45),inset 0 1px 1px rgba(255,255,255,.4);
+    animation: floatA 7s ease-in-out infinite;
+  }
+  .camera-story {
+    min-height: 760px; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 66% 46%,rgba(153,113,255,.76),rgba(103,58,211,.45) 22%,transparent 50%),linear-gradient(145deg,#e4e1ff,#9370e9 47%,#34225e);
+  }
+  .camera-disc {
+    position: absolute; right: max(-30px,calc((100vw - 1160px)/2)); bottom: -140px;
+    width: min(560px,92vw); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 45% 38%,#85c7ff,#243c75 10%,#080a11 32%,#11101b 56%,#6a4ab9 73%,#cebfff);
+    box-shadow: inset 35px 20px 70px rgba(255,255,255,.32),inset -25px -30px 50px #06050c,0 36px 80px rgba(37,15,77,.4);
+    animation: discSpin 40s linear infinite;
+  }
+  .camera-disc::after {
+    content: ""; position: absolute; inset: 20%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%,#5d9cff,#071334 26%,#000 60%);
+    box-shadow: 0 0 0 9px #24232c,0 0 0 11px rgba(255,255,255,.26),0 0 80px rgba(122,90,255,.75);
+  }
+
+  .btn-cta {
+    display: inline-block; padding: 12px 26px; border-radius: 999px; background: var(--blue); color: #fff;
+    font-size: 16px; font-weight: 500; border: 0; cursor: pointer;
+    transition: transform .25s var(--ease), background .25s ease, box-shadow .3s ease;
+  }
+  .btn-cta:hover { background: var(--blue-hover); transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(0,113,227,.6); }
+  .btn-cta:active { transform: scale(.98); }
+
+  .footer { background: var(--paper); color: var(--muted); font-size: 12px; }
+  .footer-button { padding: 0; border: 0; color: #424245; background: transparent; cursor: pointer; }
+  .footer-button:hover { text-decoration: underline; }
+
+  .legal-backdrop {
+    position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 20px;
+    background: rgba(0,0,0,.42); backdrop-filter: blur(11px); -webkit-backdrop-filter: blur(11px);
+    opacity: 0; pointer-events: none; transition: opacity .25s ease;
+  }
+  .legal-backdrop.open { opacity: 1; pointer-events: auto; }
+  .legal-panel {
+    width: min(100%,570px); max-height: min(78vh,680px); overflow: auto; padding: 30px; border-radius: 20px;
+    background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.32);
+    transform: translateY(12px) scale(.98); transition: transform .35s var(--ease);
+  }
+  .legal-backdrop.open .legal-panel { transform: none; }
+  .legal-close { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #f5f5f7; color: #1d1d1f; cursor: pointer; }
+  .legal-close:hover { background: #e8e8ed; }
+
+  /* ══ STORE (eigene Seite) ══ */
+  .store-tabs { max-width: 1080px; margin: 0 auto; padding: 26px 20px 0; }
+  .store-tabs .seg {
+    position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px;
+    border-radius: 999px; background: #e8e8ed;
+  }
+  .store-tabs .seg-thumb {
+    position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px;
+    background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.1); transition: transform .5s var(--ease);
+  }
+  .store-tabs .seg.right .seg-thumb { transform: translateX(100%); }
+  .store-tabs .seg button {
+    position: relative; z-index: 1; border: 0; background: transparent; padding: 9px 22px;
+    font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; transition: color .3s ease;
+  }
+  .store-tabs .seg button.active { color: var(--ink); }
+
+  .store-wrap {
+    max-width: 1080px; margin: 0 auto; padding: 24px 20px 90px;
+    display: grid; gap: 40px;
+  }
+  @media (min-width: 900px) {
+    .store-wrap { grid-template-columns: 1fr 340px; align-items: start; }
+    .store-aside { position: sticky; top: 110px; }
+  }
+  .store-wrap h1 {
+    font-size: clamp(34px,4.6vw,52px); font-weight: 650; letter-spacing: -.04em; line-height: 1.05; margin: 0 0 8px;
+  }
+  .store-kicker { font-size: 15px; color: var(--muted); margin: 0 0 26px; }
+  .store-preview {
+    background: var(--paper); border-radius: 22px; height: 380px; display: grid; place-items: center;
+    margin-bottom: 36px; overflow: hidden; position: relative;
+  }
+  .pv-phone {
+    width: 190px; height: 380px; border-radius: 36px; position: absolute;
+    background: linear-gradient(135deg,#595862 0%,#25252b 6%,#101012 22%,#09090b 76%,#4b4a53 100%);
+    box-shadow: inset 1px 0 1px rgba(255,255,255,.3),0 30px 50px rgba(0,0,0,.25);
+    transition: opacity .6s var(--ease), transform .6s var(--ease);
+    animation: floatA 6s ease-in-out infinite;
+  }
+  .pv-phone::before {
+    content: ""; position: absolute; inset: 6px; border-radius: 31px;
+    background: linear-gradient(155deg,#01052c,#05000e 46%,#120020 72%,#060215);
+  }
+  .pv-cams {
+    position: absolute; top: 20px; left: 18px; width: 64px; height: 118px; border-radius: 22px; z-index: 2;
+    background: linear-gradient(150deg,#3c3b44,#141419 58%,#26262d);
+  }
+  .pv-cams i {
+    position: absolute; left: 15px; width: 34px; height: 34px; border-radius: 50%;
+    border: 2px solid #292832; background: radial-gradient(circle at 33% 30%,#7196d9,#05060c 40%,#1d1e27);
+  }
+  .pv-cams i:nth-child(1) { top: 10px; } .pv-cams i:nth-child(2) { top: 62px; }
+  .pv-brand {
+    position: absolute; inset: 0; display: grid; place-items: center; z-index: 2;
+    color: #d0cdd9; font-size: 44px; font-weight: 600; letter-spacing: -.06em; padding-top: 90px;
+  }
+  .pv-tab {
+    width: 320px; height: 230px; border-radius: 28px; position: absolute;
+    background: linear-gradient(135deg,#6a6b75 0%,#2a2a31 8%,#111114 40%,#0b0b0e 80%,#55555f 100%);
+    box-shadow: inset 1px 0 1px rgba(255,255,255,.3),0 30px 50px rgba(0,0,0,.25);
+    transition: opacity .6s var(--ease), transform .6s var(--ease);
+    animation: floatB 6s ease-in-out infinite;
+  }
+  .pv-tab::before {
+    content: ""; position: absolute; inset: 10px; border-radius: 20px;
+    background: radial-gradient(ellipse 80% 50% at 10% 15%,#0a6cff 0%,transparent 55%),radial-gradient(ellipse 90% 45% at 90% 85%,#b400e6 0%,transparent 55%),linear-gradient(160deg,#050a2e,#0a0418 60%,#150427);
+  }
+  .pv-tab .pv-brand { font-size: 40px; padding-top: 0; }
+  .store-preview.is-tab .pv-phone { opacity: 0; transform: translateY(20px) scale(.9); pointer-events: none; }
+  .store-preview:not(.is-tab) .pv-tab { opacity: 0; transform: translateY(20px) scale(.9); pointer-events: none; }
+  .store-preview .pv-tab { opacity: 0; }
+  .store-preview.is-tab .pv-tab { opacity: 1; transform: none; }
+  .store-preview .pv-phone { opacity: 1; }
+
+  .step { padding: 28px 0; border-top: 1px solid var(--line); }
+  .step:first-of-type { border-top: 0; padding-top: 0; }
+  .step h2 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 4px; }
+  .step .hint { font-size: 14px; color: var(--muted); margin: 0 0 14px; line-height: 1.5; }
+
+  .card-opt {
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 16px 18px; margin-top: 10px; border: 1px solid var(--line); border-radius: 16px;
+    cursor: pointer; background: #fff;
+    transition: border-color .25s ease, box-shadow .25s ease, transform .25s var(--ease);
+  }
+  .card-opt:hover { border-color: #86868b; transform: translateX(3px); }
+  .card-opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .card-opt:has(input:checked) { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+  .card-opt .name { font-size: 17px; font-weight: 500; letter-spacing: -.01em; }
+  .card-opt .sub { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .card-opt .price { text-align: right; font-size: 14px; white-space: nowrap; }
+  .card-opt .price b { display: block; font-size: 16px; font-weight: 500; }
+  .card-opt .price small { color: var(--muted); font-size: 12px; }
+  .radio-dot {
+    width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #86868b; flex-shrink: 0;
+    display: grid; place-items: center; transition: border-color .25s ease;
+  }
+  .card-opt:has(input:checked) .radio-dot { border-color: var(--blue); }
+  .card-opt .radio-dot::after {
+    content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--blue);
+    transform: scale(0); transition: transform .35s var(--ease);
+  }
+  .card-opt:has(input:checked) .radio-dot::after { transform: scale(1); }
+
+  .field-row { display: grid; gap: 12px; margin-top: 14px; }
+  @media (min-width: 600px) { .field-row.two { grid-template-columns: 1fr 1fr; } }
+  .field-label { display: block; font-size: 13px; color: var(--muted); }
+  .field {
+    display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border: 1px solid #86868b;
+    border-radius: 12px; background: #fff; font-size: 15px; color: var(--ink); outline: none;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .field:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,113,227,.2); }
+  .hidden-block { display: none; }
+  .hidden-block.show { display: block; animation: fadeUp .5s var(--ease); }
+
+  .sum { background: var(--paper); border-radius: 22px; padding: 24px; }
+  .sum h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+  .sum .model { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .sum .big { font-size: 28px; font-weight: 600; letter-spacing: -.02em; margin: 6px 0 2px; }
+  .sum .rate { font-size: 14px; margin: 4px 0 0; }
+  .sum .line {
+    display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sum .line.total { font-size: 17px; font-weight: 600; border-bottom: 0; padding-top: 14px; }
+  .pickup {
+    margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: #fff;
+    font-size: 13px; line-height: 1.5; color: #424245;
+  }
+  .pickup strong { color: var(--ink); }
+  .btn {
+    display: block; width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 999px;
+    background: var(--blue); color: #fff; font-size: 16px; font-weight: 500; cursor: pointer;
+    transition: transform .25s var(--ease), background .25s ease, box-shadow .3s ease;
+  }
+  .btn:hover { background: var(--blue-hover); transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(0,113,227,.7); }
+  .btn:active { transform: scale(.98); }
+  .fine { font-size: 11.5px; line-height: 1.5; color: var(--muted); margin: 12px 0 0; }
+  .ok-box {
+    display: none; margin-top: 16px; padding: 16px 18px; border-radius: 14px;
+    background: #eef6f0; color: #14532d; font-size: 14px; line-height: 1.5; border: 1px solid #b7dfc3;
+  }
+  .ok-box.show { display: block; animation: fadeUp .6s var(--ease); }
+  .amount { display: inline-block; transition: opacity .2s ease; }
+  .amount.swap { opacity: .25; }
+
+  /* ── Keyframes ── */
+  @keyframes stripDrift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  @keyframes sheen { 0% { transform: translateX(-100%); } 60%,100% { transform: translateX(100%); } }
+  @keyframes tickPulse { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  @keyframes eventGlow { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+  @keyframes auraPulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+  @keyframes markFade { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+  @keyframes bobA { 0%,100% { margin-bottom: 0; } 50% { margin-bottom: 13px; } }
+  @keyframes bobB { 0%,100% { margin-bottom: 0; } 50% { margin-bottom: 16px; } }
+  @keyframes floatA { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes floatB { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-18px) rotate(1deg); } }
+  @keyframes tabletFloat { 0%,100% { transform: rotateX(8deg) rotateY(-14deg) rotateZ(2deg) translateY(0); } 50% { transform: rotateX(6deg) rotateY(-10deg) rotateZ(1deg) translateY(-16px); } }
+  @keyframes discSpin { to { transform: rotate(360deg); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 767px) {
+    .event-hero { min-height: 78vh; }
+    .mark-wrap { width: 110px; height: 128px; }
+    .timer-cell { min-width: 62px; }
+    .banner-extra { display: none; }
+    .phone-hero { min-height: 740px; }
+    .phone-stage { width: 680px; height: 440px; bottom: -64px; }
+    .device { width: 212px; height: 436px; border-radius: 38px; }
+    .device:before { border-radius: 36px; }
+    .device.a { left: calc(50% - 182px); padding: 7px; }
+    .device.b { left: calc(50% - 8px); }
+    .screen { border-radius: 31px; }
+    .camera { top: 17px; left: 15px; transform: scale(.76); transform-origin: top left; }
+    .device-logo b { font-size: 54px; }
+    .device-logo span { font-size: 15px; }
+    .camera-story { min-height: 640px; }
+    .camera-disc { right: -92px; bottom: -56px; }
+    .pv-tab { width: 240px; height: 170px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; filter: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ Countdown: allererstes Element der Startseite ══ -->
+<div class="top-strip" id="topStrip">
+  <p data-i18n="store_opens">First Agen Store opens at 31.05.2031, 19:00</p>
+  <div class="timer" role="timer" aria-live="off">
+    <div class="timer-cell"><b id="dDays">00</b><span data-i18n="unit_days">Days</span></div>
+    <div class="timer-cell"><b id="dHours">00</b><span data-i18n="unit_hours">Hours</span></div>
+    <div class="timer-cell"><b id="dMins">00</b><span data-i18n="unit_mins">Minutes</span></div>
+    <div class="timer-cell"><b id="dSecs">00</b><span data-i18n="unit_secs">Seconds</span></div>
+  </div>
+</div>
+
+<!-- ══ Global navigation ══ -->
+<nav class="global-nav">
+  <div class="max-w-[980px] mx-auto px-5 h-full flex items-center justify-between">
+    <a href="#event" aria-label="Agen">
+      <svg class="logo" viewBox="0 0 40 43"><path d="M20 0 0 42.4h8.9l3.8-8.3h14.6l3.8 8.3H40L20 0Zm-4.6 27.2L20 17l4.7 10.2h-9.3Z"/></svg>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#event" class="nav-link" id="navHome" data-i18n="nav_home">Home</a>
+      <a href="#store" class="nav-link" id="navStore" data-i18n="nav_store">Store</a>
+      <a href="#phone" class="nav-link" id="navPhone">AgenPhone</a>
+      <a href="#tab" class="nav-link" id="navTab">AgenTab</a>
+      <a href="#aero" class="nav-link">AgenAero</a>
+      <a href="#event" class="nav-link" data-i18n="nav_support">Support</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <select class="region-select" id="languageSelect" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="de">DE</option>
+        <option value="tr">TR</option>
+      </select>
+      <button class="nav-icon hidden sm:block cursor-pointer bg-transparent border-0 p-0" type="button" aria-label="Search" onclick="toggleSearch()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.2 4.2"/></svg>
+      </button>
+      <a href="#store" class="nav-icon" aria-label="Store bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+      </a>
+    </div>
+  </div>
+  <div id="searchPanel" class="hidden absolute inset-x-0 bg-[#161617] border-t border-white/10">
+    <div class="max-w-[680px] mx-auto px-5 py-5">
+      <div class="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-white">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.2 4.2"/></svg>
+        <input id="searchInput" type="search" placeholder="Search Agen" class="w-full outline-none bg-transparent text-[14px] text-white placeholder:text-white/45">
+        <button type="button" class="cursor-pointer text-[13px] text-white/65 hover:text-white bg-transparent border-0" onclick="toggleSearch()" data-i18n="search_close">Cancel</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- ═══════════ EVENT / HOME ═══════════ -->
+  <div id="eventPage" class="page">
+    <section class="event-hero">
+      <div class="relative z-10 max-w-[980px] mx-auto px-5 pt-16 sm:pt-24 text-center">
+        <div class="mark-wrap">
+          <svg viewBox="0 0 40 43" aria-hidden="true">
+            <defs>
+              <filter id="aura" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="1.6" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path class="mark-glow" d="M20 2 2.4 41h6.3l3.8-8.3h15l3.8 8.3h6.3L20 2Zm-4.6 27.2L20 18.4l4.7 10.8h-9.3Z"/>
+            <path class="mark-solid" d="M20 2 2.4 41h6.3l3.8-8.3h15l3.8 8.3h6.3L20 2Zm-4.6 27.2L20 18.4l4.7 10.8h-9.3Z"/>
+          </svg>
+        </div>
+        <h1 class="event-title mx-auto mt-9 reveal" data-i18n="event_title">Introducing AgenPhone 1, AgenTab and AgenAero 1.</h1>
+        <p class="announce-line mt-5 reveal" data-i18n="event_stream">Streaming live from Izmir · 31 May 2031, 19:00 Turkish Time</p>
+        <div class="mt-8 reveal">
+          <p class="text-[11px] font-semibold uppercase tracking-[.2em] text-white/60 mb-3" data-i18n="timer_label">The event begins in</p>
+          <div class="timer justify-center" role="timer" aria-live="off">
+            <div class="timer-cell"><b id="eDays">00</b><span data-i18n="unit_days">Days</span></div>
+            <div class="timer-cell"><b id="eHours">00</b><span data-i18n="unit_hours">Hours</span></div>
+            <div class="timer-cell"><b id="eMins">00</b><span data-i18n="unit_mins">Minutes</span></div>
+            <div class="timer-cell"><b id="eSecs">00</b><span data-i18n="unit_secs">Seconds</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-black text-white py-20 sm:py-28">
+      <div class="max-w-[980px] mx-auto px-5">
+        <div class="text-center reveal">
+          <h2 class="heading-xl" data-i18n="lineup_title">Get to know the lineup.</h2>
+          <p class="copy-lg !text-[#a1a1a6] mt-4" data-i18n="lineup_sub">Three new products. Announced at the Agen Event.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5 mt-12">
+          <!-- AgenPhone -->
+          <a href="#phone" class="lineup-card p-8 reveal" style="background:#000">
+            <div>
+              <p class="eyebrow text-[#c4b5fd]" data-i18n="tag_new">New</p>
+              <h3 class="mt-2">AgenPhone 1</h3>
+              <p class="text-[14px] text-white/60 mt-2" data-i18n="phone_tag">Black. Seamless. Buttonless.</p>
             </div>
+            <div class="mt-auto pt-8 flex justify-center">
+              <div class="float-a relative w-[112px] h-[228px] rounded-[22px]" style="background:linear-gradient(135deg,#595862,#25252b 6%,#101012 30%,#4b4a53);box-shadow:inset 1px 0 1px rgba(255,255,255,.3),0 22px 44px rgba(0,0,0,.6)">
+                <div class="absolute inset-[5px] rounded-[18px] overflow-hidden" style="background:radial-gradient(ellipse 78% 45% at 10% 12%,#075bfa,transparent 55%),radial-gradient(ellipse 100% 42% at 92% 52%,#a300d2,transparent 52%),linear-gradient(155deg,#01052c,#120020)"></div>
+              </div>
+            </div>
+            <span class="tile-link" data-i18n="tile_phone_link">Learn more <span class="arrow">&gt;</span></span>
+          </a>
+          <!-- AgenTab -->
+          <a href="#tab" class="lineup-card p-8 reveal reveal-d1" style="background:radial-gradient(ellipse at 50% 100%,#1d3a7a,#07090f 72%)">
+            <div>
+              <p class="eyebrow text-[#9cc8ff]" data-i18n="tag_new">New</p>
+              <h3 class="mt-2">AgenTab</h3>
+              <p class="text-[14px] text-white/60 mt-2" data-i18n="tab_tag">A buttonless canvas. From 549 €.</p>
+            </div>
+            <div class="mt-auto pt-8 flex justify-center">
+              <div class="float-b relative w-[200px] h-[140px] rounded-[18px]" style="background:linear-gradient(135deg,#6a6b75,#2a2a31 8%,#111114 40%,#55555f);box-shadow:inset 1px 0 1px rgba(255,255,255,.3),0 22px 44px rgba(0,0,0,.6)">
+                <div class="absolute inset-[6px] rounded-[13px]" style="background:radial-gradient(ellipse 80% 50% at 10% 15%,#0a6cff,transparent 55%),radial-gradient(ellipse 90% 45% at 90% 85%,#b400e6,transparent 55%),linear-gradient(160deg,#050a2e,#150427)"></div>
+              </div>
+            </div>
+            <span class="tile-link" data-i18n="tile_tab_link">Learn more <span class="arrow">&gt;</span></span>
+          </a>
+          <!-- AgenAero -->
+          <div id="aero" class="lineup-card p-8 reveal reveal-d2" style="background:radial-gradient(ellipse at 50% 100%,#46338b,#09080d 72%)">
+            <div>
+              <p class="eyebrow text-[#b8a8ff]" data-i18n="tag_new">New</p>
+              <h3 class="mt-2">AgenAero 1</h3>
+              <p class="text-[14px] text-white/60 mt-2" data-i18n="aero_tag">Headphones. Sound without limits.</p>
+            </div>
+            <div class="mt-auto pt-8 flex justify-center">
+              <div class="float-a relative w-[190px] h-[170px]">
+                <div class="absolute left-1/2 top-0 -translate-x-1/2 w-[132px] h-[128px] rounded-t-[70px] border-[15px] border-[#292832] border-b-0" style="box-shadow:inset 0 2px 2px rgba(255,255,255,.18),0 15px 45px rgba(130,93,255,.3)"></div>
+                <div class="absolute left-0 bottom-0 w-[66px] h-[94px] rounded-[30px]" style="background:linear-gradient(145deg,#4a4954,#111116 60%,#2b2a33);box-shadow:inset 1px 1px 2px rgba(255,255,255,.2),0 18px 35px rgba(0,0,0,.5)"></div>
+                <div class="absolute right-0 bottom-0 w-[66px] h-[94px] rounded-[30px]" style="background:linear-gradient(215deg,#4a4954,#111116 60%,#2b2a33);box-shadow:inset 1px 1px 2px rgba(255,255,255,.2),0 18px 35px rgba(0,0,0,.5)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#f5f5f7] py-20 sm:py-28">
+      <div class="max-w-[980px] mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <p class="text-[13px] font-semibold text-[#6e45c2]" data-i18n="details_kicker">Agen Event</p>
+          <h2 class="heading-xl mt-3" data-i18n="details_title">One morning. Everything new.</h2>
+          <p class="copy-lg mt-5" data-i18n="details_body">Join us on 31 May 2031 at 19:00 Turkish Time for the reveal of AgenPhone 1, AgenTab and AgenAero 1. The stream is open to everyone.</p>
+        </div>
+        <div class="reveal reveal-d1">
+          <div class="rounded-[22px] bg-white p-8" style="box-shadow:0 20px 50px -24px rgba(0,0,0,.25)">
+            <p class="text-[11px] font-semibold uppercase tracking-[.2em] text-[#86868b]" data-i18n="timer_label">The event begins in</p>
+            <p class="mt-3 text-[34px] font-semibold tracking-[-.03em] tabular-nums" id="inlineCount">—</p>
+            <div class="mt-5 pt-5 border-t border-[#d2d2d7] text-[14px] text-[#6e6e73] leading-relaxed">
+              <p data-i18n="details_when">Saturday, 31 May 2031 · 19:00 Turkish Time</p>
+              <p class="mt-1" data-i18n="details_where">Streamed live from Izmir</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════ AGENPHONE 1 ═══════════ -->
+  <div id="phonePage" class="page" hidden>
+    <nav class="product-nav">
+      <div class="max-w-[980px] mx-auto px-5 h-full flex items-center justify-between">
+        <p class="text-[20px] font-semibold tracking-[-.03em]">AgenPhone 1</p>
+        <div class="flex items-center gap-6">
+          <a href="#phone-design" class="small-link hidden sm:block">Design</a>
+          <a href="#phone-camera" class="small-link hidden sm:block">Camera</a>
+          <a href="#phone-specs" class="small-link">Tech Specs</a>
+          <a href="#store" class="small-link" style="font-weight:600;opacity:1">Order now</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="phone-hero">
+      <div class="relative z-10 max-w-[980px] mx-auto px-5 pt-[68px] text-center">
+        <p class="text-[14px] font-semibold text-[#d7d0ff] reveal">AgenPhone 1</p>
+        <h1 class="reveal" style="font-size:clamp(48px,7.4vw,86px);font-weight:650;letter-spacing:-.06em;line-height:.98;margin:8px 0 0">Black. And nothing else.</h1>
+        <p class="mx-auto mt-4 max-w-[540px] text-[#c8c8ce] reveal" style="font-size:clamp(18px,2vw,25px);line-height:1.2;letter-spacing:-.025em">Seamless titanium. No buttons. From 949 €.</p>
+        <div class="reveal mt-6 flex justify-center gap-7">
+          <a href="#store" class="blue-link">Order now <span class="arrow">&gt;</span></a>
+          <a href="#phone-specs" class="blue-link">Tech Specs <span class="arrow">&gt;</span></a>
+        </div>
+      </div>
+      <div class="phone-stage" aria-label="AgenPhone 1 in Black">
+        <div class="floor"></div>
+        <div class="device a"><div class="screen"></div></div>
+        <div class="device b">
+          <div class="back-surface"></div>
+          <div class="camera"><div class="lens lens-1"></div><div class="lens lens-2"></div><div class="flash"></div></div>
+          <div class="device-logo"><b>A</b><span>Agen</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="phone-design" class="relative overflow-hidden bg-[#f5f5f7]" style="min-height:740px">
+      <div class="max-w-[980px] mx-auto px-5 pt-20 sm:pt-28 relative z-10">
+        <div class="max-w-[500px] reveal">
+          <p class="text-[14px] font-semibold text-[#6e45c2]">Black. One piece.</p>
+          <h2 class="heading-xl mt-3">Nothing gets in the way.</h2>
+          <p class="copy-lg mt-5">AgenPhone 1 is milled from a single block of recycled titanium and finished in an impossibly deep Matte Black. No seams. No physical buttons. Only the essentials.</p>
+        </div>
+      </div>
+      <div aria-hidden="true" style="position:absolute;right:-16px;bottom:-190px;width:490px;height:735px;border-radius:58px;transform:rotate(19deg);background:linear-gradient(100deg,#555560,#1a1a1e 4%,#0a0a0c 35%,#101013 94%,#55555e);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,-55px 35px 100px rgba(111,76,255,.24)"></div>
+    </section>
+
+    <section class="edge-story py-24 sm:py-32">
+      <div class="max-w-[980px] mx-auto px-5 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+        <div class="reveal">
+          <p class="text-[14px] font-semibold text-[#bbaeff]">Touch without a button.</p>
+          <h2 class="heading-xl mt-3">The edge, reimagined.</h2>
+        </div>
+        <div class="reveal reveal-d1">
+          <p class="copy-lg !text-[#a1a1a6]">A responsive haptic edge senses pressure, slides and gestures. It gives you the satisfying certainty of a button, with nothing to interrupt the form.</p>
+          <div class="profile mt-9"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="phone-camera" class="camera-story">
+      <div class="max-w-[980px] mx-auto px-5 pt-20 sm:pt-28 relative z-10">
+        <div class="max-w-[480px] reveal">
+          <p class="text-[14px] font-semibold text-[#43247f]">A new point of view.</p>
+          <h2 class="heading-xl mt-3 text-[#1d1238]">Dual 48MP Fusion camera.</h2>
+          <p class="copy-lg !text-[#40355a] mt-5">More light. More detail. More of the moments that only happen once. The new Fusion system combines two pro cameras into a single effortless experience.</p>
+        </div>
+      </div>
+      <div class="camera-disc" aria-hidden="true"></div>
+    </section>
+
+    <section id="phone-specs" class="bg-white py-20 sm:py-28">
+      <div class="max-w-[980px] mx-auto px-5">
+        <div class="max-w-[600px] reveal">
+          <p class="text-[14px] font-semibold text-[#6e45c2]">AgenPhone 1</p>
+          <h2 class="heading-xl mt-3">In a word, remarkable.</h2>
+        </div>
+        <div class="mt-12">
+          <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal"><p class="font-semibold">Finish</p><p class="text-[#6e6e73]">Matte Black titanium. Seamless, buttonless sides.</p></div>
+          <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal"><p class="font-semibold">Display</p><p class="text-[#6e6e73]">6.7-inch Agen XDR display with 1-120Hz adaptive refresh.</p></div>
+          <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal"><p class="font-semibold">Camera</p><p class="text-[#6e6e73]">Dual 48MP Fusion camera. 5x optical-quality zoom. 8K cinematic video.</p></div>
+          <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal"><p class="font-semibold">Chip</p><p class="text-[#6e6e73]">A1 Fusion chip, built for on-device intelligence.</p></div>
+          <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal"><p class="font-semibold">Battery</p><p class="text-[#6e6e73]">Up to 36 hours of video playback.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════ AGENTAB ═══════════ -->
+  <div id="tabPage" class="page" hidden>
+    <nav class="product-nav">
+      <div class="max-w-[980px] mx-auto px-5 h-full flex items-center justify-between">
+        <p class="text-[20px] font-semibold tracking-[-.03em]">AgenTab</p>
+        <div class="flex items-center gap-6">
+          <a href="#tab-specs" class="small-link">Tech Specs</a>
+          <a href="#store" class="small-link" style="font-weight:600;opacity:1">Order now</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="relative overflow-hidden text-white py-24 sm:py-32" style="background:radial-gradient(ellipse 70% 50% at 50% 30%,rgba(10,108,255,.4),transparent 70%),linear-gradient(#0b0d14,#04050a)">
+      <div class="max-w-[980px] mx-auto px-5 text-center">
+        <p class="text-[14px] font-semibold text-[#9cc8ff] reveal">AgenTab</p>
+        <h1 class="reveal mt-2" style="font-size:clamp(48px,7.4vw,86px);font-weight:650;letter-spacing:-.06em;line-height:.98">A buttonless canvas.</h1>
+        <p class="mx-auto mt-4 max-w-[560px] text-[#c8c8ce] reveal" style="font-size:clamp(18px,2vw,25px);line-height:1.2;letter-spacing:-.025em">Base Tablet from 549 €. 256 GB as standard.</p>
+        <div class="tablet-stage mt-12 reveal">
+          <div class="tablet">
+            <div class="tablet-screen"></div>
+          </div>
+        </div>
+        <div class="reveal mt-4 flex justify-center gap-7">
+          <a href="#store" class="blue-link">Order now <span class="arrow">&gt;</span></a>
+          <a href="#tab-specs" class="blue-link">Tech Specs <span class="arrow">&gt;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#f5f5f7] py-20 sm:py-28">
+      <div class="max-w-[980px] mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <p class="text-[14px] font-semibold text-[#6e45c2]">Big. Light. Quiet.</p>
+          <h2 class="heading-xl mt-3">Room for everything.</h2>
+        </div>
+        <div class="reveal reveal-d1">
+          <p class="copy-lg">A large, bright display for reading, drawing and watching. Thin enough to take anywhere, fast enough to keep up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-specs" class="bg-white py-20 sm:py-28">
+      <div class="max-w-[980px] mx-auto px-5">
+        <div class="max-w-[600px] reveal">
+          <p class="text-[14px] font-semibold text-[#6e45c2]">AgenTab</p>
+          <h2 class="heading-xl mt-3">Base Tablet.</h2>
+        </div>
+        <div class="mt-12">
+          <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal"><p class="font-semibold">Finish</p><p class="text-[#6e6e73]">Matte Black aluminium. Seamless, buttonless edges.</p></div>
+          <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal"><p class="font-semibold">Display</p><p class="text-[#6e6e73]">11-inch Agen XDR display with 1-120Hz adaptive refresh.</p></div>
+          <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal"><p class="font-semibold">Storage</p><p class="text-[#6e6e73]">256 GB, 512 GB or 1 TB.</p></div>
+          <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal"><p class="font-semibold">Chip</p><p class="text-[#6e6e73]">A1 Fusion chip, built for on-device intelligence.</p></div>
+          <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal"><p class="font-semibold">Battery</p><p class="text-[#6e6e73]">Up to 12 hours of video playback.</p></div>
+        </div>
+        <div class="mt-12 reveal">
+          <a href="#store" class="btn-cta">Order AgenTab</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════ STORE (eigene Seite, kein Countdown) ═══════════ -->
+  <div id="storePage" class="page" hidden>
+    <div class="store-tabs">
+      <div class="seg" id="productSeg">
+        <span class="seg-thumb"></span>
+        <button type="button" class="active" data-product="phone">AgenPhone 1</button>
+        <button type="button" data-product="tab">AgenTab</button>
+      </div>
+    </div>
+
+    <form id="orderForm" class="store-wrap" autocomplete="on">
+      <div>
+        <h1 id="storeTitle">Dein neues AgenPhone 1. <span class="soft">Genau so, wie du es willst.</span></h1>
+        <p class="store-kicker" id="storeKicker">Black. Titan. Ohne Tasten. Ab 949 €.</p>
+
+        <div class="store-preview" id="storePreview" aria-hidden="true">
+          <div class="pv-phone">
+            <div class="pv-cams"><i></i><i></i></div>
+            <div class="pv-brand">A</div>
+          </div>
+          <div class="pv-tab"><div class="pv-brand">AgenTab</div></div>
         </div>
 
-        <!-- ══ Global navigation ══ -->
-        <nav class="global-nav">
-            <div class="max-w-[980px] mx-auto px-5 h-full flex items-center justify-between">
-                <a href="#event" aria-label="Agen">
-                    <svg class="logo" viewBox="0 0 40 43">
-                        <path d="M20 0 0 42.4h8.9l3.8-8.3h14.6l3.8 8.3H40L20 0Zm-4.6 27.2L20 17l4.7 10.2h-9.3Z"/>
-                    </svg>
-                </a>
-                <div class="hidden md:flex items-center gap-8">
-                    <a href="#event" class="nav-link" data-i18n="nav_home">Home</a>
-                    <a href="#store" class="nav-link" id="navStore" data-i18n="nav_store">Store</a>
-                    <a href="#phone" class="nav-link" id="navPhone">AgenPhone</a>
-                    <a href="#aero" class="nav-link">AgenAero</a>
-                    <a href="#event" class="nav-link" data-i18n="nav_support">Support</a>
-                </div>
-                <div class="flex items-center gap-4">
-                    <button class="nav-icon hidden sm:block cursor-pointer bg-transparent border-0 p-0" type="button" aria-label="Search" onclick="toggleSearch()">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-                            <circle cx="10.8" cy="10.8" r="6.3"/>
-                            <path d="m16 16 4.2 4.2"/>
-                        </svg>
-                    </button>
-                    <a href="#store" class="nav-icon" aria-label="Store bag">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 8h14l-1 13H6L5 8Z"/>
-                            <path d="M9 10V6a3 3 0 0 1 6 0v4"/>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-            <div id="searchPanel" class="hidden absolute inset-x-0 bg-[#161617] border-t border-white/10" style="top:100%">
-                <div class="max-w-[680px] mx-auto px-5 py-5">
-                    <div class="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-white">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <circle cx="10.8" cy="10.8" r="6.3"/>
-                            <path d="m16 16 4.2 4.2"/>
-                        </svg>
-                        <input id="searchInput" type="search" data-i18n-placeholder="search_placeholder" placeholder="Search Agen" class="w-full outline-none bg-transparent text-[14px] text-white placeholder:text-white/45">
-                        <button type="button" class="cursor-pointer text-[13px] text-white/65 hover:text-white bg-transparent border-0" onclick="toggleSearch()" data-i18n="search_close">Cancel</button>
-                    </div>
-                </div>
-            </div>
-        </nav>
-
-        <main>
-            <!-- ═══════════ AGEN EVENT PAGE ═══════════ -->
-            <div id="eventPage" class="page">
-                <section class="event-hero">
-                    <div class="relative z-10 max-w-[980px] mx-auto px-5 pt-16 sm:pt-24 text-center">
-                        <div class="mark-wrap">
-                            <svg viewBox="0 0 40 43" aria-hidden="true">
-                                <defs>
-                                    <filter id="aura" x="-60%" y="-60%" width="220%" height="220%">
-                                        <feGaussianBlur stdDeviation="1.6" result="b"/>
-                                        <feMerge>
-                                            <feMergeNode in="b"/>
-                                            <feMergeNode in="SourceGraphic"/>
-                                        </feMerge>
-                                    </filter>
-                                </defs>
-                                <path class="mark-glow" d="M20 2 2.4 41h6.3l3.8-8.3h15l3.8 8.3h6.3L20 2Zm-4.6 27.2L20 18.4l4.7 10.8h-9.3Z"/>
-                                <path class="mark-solid" d="M20 2 2.4 41h6.3l3.8-8.3h15l3.8 8.3h6.3L20 2Zm-4.6 27.2L20 18.4l4.7 10.8h-9.3Z"/>
-                            </svg>
-                        </div>
-                        <h1 class="event-title mx-auto mt-9 reveal" data-i18n="event_title">Introducing AgenPhone 1 and AgenAero 1.</h1>
-                        <p class="announce-line mt-5 reveal" data-i18n="event_stream">Streaming live from Izmir · 31 May 2031, 19:00 Turkish Time</p>
-                        <div class="mt-8 reveal">
-                            <p class="text-[11px] font-semibold uppercase tracking-[.2em] text-white/60 mb-3" data-i18n="timer_label">The event begins in</p>
-                            <div class="timer justify-center" role="timer" aria-live="off">
-                                <div class="timer-cell"><b id="dDays">00</b><span data-i18n="unit_days">Days</span></div>
-                                <div class="timer-cell"><b id="dHours">00</b><span data-i18n="unit_hours">Hours</span></div>
-                                <div class="timer-cell"><b id="dMins">00</b><span data-i18n="unit_mins">Minutes</span></div>
-                                <div class="timer-cell"><b id="dSecs">00</b><span data-i18n="unit_secs">Seconds</span></div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Lineup -->
-                <section class="bg-black text-white py-20 sm:py-28">
-                    <div class="max-w-[980px] mx-auto px-5">
-                        <div class="text-center reveal">
-                            <h2 class="heading-xl" data-i18n="lineup_title">Get to know the lineup.</h2>
-                            <p class="copy-lg !text-[#a1a1a6] mt-4" data-i18n="lineup_sub">Two new products. Announced at the Agen Event.</p>
-                        </div>
-                        <div class="grid md:grid-cols-2 gap-5 mt-12 max-w-[760px] mx-auto">
-                            <a href="#phone" class="lineup-card lineup-phone p-8 reveal">
-                                <div>
-                                    <p class="eyebrow text-[#c4b5fd]" data-i18n="tag_new">New</p>
-                                    <h3 class="mt-2">AgenPhone 1</h3>
-                                    <p class="text-[14px] text-white/60 mt-2" data-i18n="phone_tag">Black. Seamless. Buttonless.</p>
-                                </div>
-                                <div class="mt-auto pt-8 flex justify-center">
-                                    <div class="relative w-[112px] h-[228px] rounded-[22px]" style="background:linear-gradient(135deg,#595862,#25252b 6%,#101012 30%,#4b4a53);box-shadow:inset 1px 0 1px rgba(255,255,255,.3),0 22px 44px rgba(0,0,0,.6)">
-                                        <div class="absolute inset-[5px] rounded-[18px] overflow-hidden" style="background:radial-gradient(ellipse 78% 45% at 10% 12%,#075bfa,transparent 55%),radial-gradient(ellipse 100% 42% at 92% 52%,#a300d2,transparent 52%),linear-gradient(155deg,#01052c,#120020)"></div>
-                                        <div class="absolute top-[10px] left-[8px] w-[38px] h-[68px] rounded-[11px]" style="background:linear-gradient(150deg,#3c3b44,#141419)"></div>
-                                        <div class="absolute top-[15px] left-[13px] w-[21px] h-[21px] rounded-full" style="background:radial-gradient(circle at 33% 30%,#7196d9,#05060c 40%,#1d1e27)"></div>
-                                        <div class="absolute top-[44px] left-[13px] w-[21px] h-[21px] rounded-full" style="background:radial-gradient(circle at 33% 30%,#7196d9,#05060c 40%,#1d1e27)"></div>
-                                    </div>
-                                </div>
-                                <span class="tile-link mt-6" data-i18n="tile_phone_link">Learn more <span class="arrow">&gt;</span></span>
-                            </a>
-                            <div id="aero" class="lineup-card p-8 reveal reveal-d1" style="background:radial-gradient(ellipse at 50% 100%,#46338b,#09080d 72%);color:#f5f5f7">
-                                <div>
-                                    <p class="eyebrow text-[#b8a8ff]" data-i18n="tag_new">New</p>
-                                    <h3 class="mt-2">AgenAero 1</h3>
-                                    <p class="text-[14px] text-white/60 mt-2" data-i18n="aero_tag">Headphones. Sound without limits.</p>
-                                </div>
-                                <div class="mt-auto pt-8 flex justify-center" aria-label="AgenAero 1 headphones">
-                                    <div class="relative w-[190px] h-[170px]">
-                                        <div class="absolute left-1/2 top-0 -translate-x-1/2 w-[132px] h-[128px] rounded-t-[70px] border-[15px] border-[#292832] border-b-0" style="box-shadow:inset 0 2px 2px rgba(255,255,255,.18),0 15px 45px rgba(130,93,255,.3)"></div>
-                                        <div class="absolute left-0 bottom-0 w-[66px] h-[94px] rounded-[30px]" style="background:linear-gradient(145deg,#4a4954,#111116 60%,#2b2a33);box-shadow:inset 1px 1px 2px rgba(255,255,255,.2),0 18px 35px rgba(0,0,0,.5)"></div>
-                                        <div class="absolute right-0 bottom-0 w-[66px] h-[94px] rounded-[30px]" style="background:linear-gradient(215deg,#4a4954,#111116 60%,#2b2a33);box-shadow:inset 1px 1px 2px rgba(255,255,255,.2),0 18px 35px rgba(0,0,0,.5)"></div>
-                                        <span class="absolute left-[25px] bottom-[35px] text-white/70 font-semibold">A</span>
-                                        <span class="absolute right-[25px] bottom-[35px] text-white/70 font-semibold">A</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Event details -->
-                <section class="bg-[#f5f5f7] py-20 sm:py-28">
-                    <div class="max-w-[980px] mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
-                        <div class="reveal">
-                            <p class="text-[13px] font-semibold text-[#6e45c2]" data-i18n="details_kicker">Agen Event</p>
-                            <h2 class="heading-xl mt-3" data-i18n="details_title">One morning. Everything new.</h2>
-                            <p class="copy-lg mt-5" data-i18n="details_body">Join us on 31 May 2031 at 19:00 Turkish Time for the reveal of AgenPhone 1 and AgenAero 1. The stream is open to everyone.</p>
-                        </div>
-                        <div class="reveal reveal-d1">
-                            <div class="rounded-[22px] bg-white p-8" style="box-shadow:0 20px 50px -24px rgba(0,0,0,.25)">
-                                <p class="text-[11px] font-semibold uppercase tracking-[.2em] text-[#86868b]" data-i18n="timer_label">The event begins in</p>
-                                <p class="mt-3 text-[34px] font-semibold tracking-[-.03em] tabular-nums" id="inlineCount">—</p>
-                                <div class="mt-5 pt-5 border-t border-[#d2d2d7] text-[14px] text-[#6e6e73] leading-relaxed">
-                                    <p data-i18n="details_when">Saturday, 31 May 2031 · 19:00 Turkish Time</p>
-                                    <p class="mt-1" data-i18n="details_where">Streamed live from Izmir</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- ═══════════ AGENPHONE 1 PAGE ═══════════ -->
-            <div id="phonePage" class="page" hidden>
-                <nav class="product-nav">
-                    <div class="max-w-[980px] mx-auto px-5 h-full flex items-center justify-between">
-                        <p class="text-[20px] font-semibold tracking-[-.03em]">AgenPhone 1</p>
-                        <div class="flex items-center gap-6">
-                            <a href="#phone-design" class="small-link hidden sm:block" data-i18n="subnav_design">Design</a>
-                            <a href="#phone-camera" class="small-link hidden sm:block" data-i18n="subnav_camera">Camera</a>
-                            <a href="#phone-specs" class="small-link" data-i18n="product_specs">Tech Specs</a>
-                            <a href="#store" class="small-link" style="font-weight:600;opacity:1" data-i18n="phone_order_link">Order now</a>
-                        </div>
-                    </div>
-                </nav>
-
-                <section class="phone-hero">
-                    <div class="relative z-10 max-w-[980px] mx-auto px-5 pt-[68px] text-center">
-                        <p class="text-[14px] font-semibold text-[#d7d0ff] reveal" data-i18n="phone_kicker">AgenPhone 1</p>
-                        <h1 class="reveal" style="font-size:clamp(48px,7.4vw,86px);font-weight:650;letter-spacing:-.06em;line-height:.98;margin:8px 0 0" data-i18n="phone_title">Black. And nothing else.</h1>
-                        <p class="mx-auto mt-4 max-w-[540px] text-[#c8c8ce] reveal" style="font-size:clamp(18px,2vw,25px);line-height:1.2;letter-spacing:-.025em" data-i18n="phone_sub">Seamless titanium. No buttons. Announced at the Agen Event.</p>
-                        <div class="reveal mt-6 flex justify-center gap-7">
-                            <a href="#store" class="blue-link" data-i18n="phone_order_link">Order now <span class="arrow">&gt;</span></a>
-                            <a href="#phone-specs" class="blue-link" data-i18n="phone_specs_link">Tech Specs <span class="arrow">&gt;</span></a>
-                        </div>
-                    </div>
-                    <div class="phone-stage" aria-label="AgenPhone 1 in Black">
-                        <div class="floor"></div>
-                        <div class="device a"><div class="screen"></div></div>
-                        <div class="device b">
-                            <div class="back-surface"></div>
-                            <div class="camera">
-                                <div class="lens lens-1"></div>
-                                <div class="lens lens-2"></div>
-                                <div class="flash"></div>
-                            </div>
-                            <div class="device-logo">
-                                <b>A</b>
-                                <span>Agen</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="phone-design" class="relative overflow-hidden bg-[#f5f5f7]" style="min-height:740px">
-                    <div class="max-w-[980px] mx-auto px-5 pt-20 sm:pt-28 relative z-10">
-                        <div class="max-w-[500px] reveal">
-                            <p class="text-[14px] font-semibold text-[#6e45c2]" data-i18n="design_kicker">Black. One piece.</p>
-                            <h2 class="heading-xl mt-3" data-i18n="design_title">Nothing gets in the way.</h2>
-                            <p class="copy-lg mt-5" data-i18n="design_body">AgenPhone 1 is milled from a single block of recycled titanium and finished in an impossibly deep Matte Black. No seams. No physical buttons. Only the essentials.</p>
-                        </div>
-                    </div>
-                    <div aria-hidden="true" style="position:absolute;right:-16px;bottom:-190px;width:490px;height:735px;border-radius:58px;transform:rotate(19deg);background:linear-gradient(100deg,#555560,#1a1a1e 4%,#0a0a0c 35%,#101013 94%,#55555e);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,-55px 35px 100px rgba(111,76,255,.24)"></div>
-                </section>
-
-                <section class="edge-story py-24 sm:py-32">
-                    <div class="max-w-[980px] mx-auto px-5 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-                        <div class="reveal">
-                            <p class="text-[14px] font-semibold text-[#bbaeff]" data-i18n="touch_kicker">Touch without a button.</p>
-                            <h2 class="heading-xl mt-3" data-i18n="touch_title">The edge, reimagined.</h2>
-                        </div>
-                        <div class="reveal reveal-d1">
-                            <p class="copy-lg !text-[#a1a1a6]" data-i18n="touch_body">A responsive haptic edge senses pressure, slides and gestures. It gives you the satisfying certainty of a button, with nothing to interrupt the form.</p>
-                            <div class="profile mt-9"></div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="phone-camera" class="camera-story">
-                    <div class="max-w-[980px] mx-auto px-5 pt-20 sm:pt-28 relative z-10">
-                        <div class="max-w-[480px] reveal">
-                            <p class="text-[14px] font-semibold text-[#43247f]" data-i18n="camera_kicker">A new point of view.</p>
-                            <h2 class="heading-xl mt-3 text-[#1d1238]" data-i18n="camera_title">Dual 48MP Fusion camera.</h2>
-                            <p class="copy-lg !text-[#40355a] mt-5" data-i18n="camera_body">More light. More detail. More of the moments that only happen once. The new Fusion system combines two pro cameras into a single effortless experience.</p>
-                        </div>
-                    </div>
-                    <div class="camera-disc" aria-hidden="true"></div>
-                </section>
-
-                <section id="phone-specs" class="bg-white py-20 sm:py-28">
-                    <div class="max-w-[980px] mx-auto px-5">
-                        <div class="max-w-[600px] reveal">
-                            <p class="text-[14px] font-semibold text-[#6e45c2]" data-i18n="specs_kicker">AgenPhone 1</p>
-                            <h2 class="heading-xl mt-3" data-i18n="specs_title">In a word, remarkable.</h2>
-                        </div>
-                        <div class="mt-12">
-                            <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal">
-                                <p class="font-semibold" data-i18n="spec_finish">Finish</p>
-                                <p class="text-[#6e6e73]" data-i18n="spec_finish_value">Matte Black titanium. Seamless, buttonless sides.</p>
-                            </div>
-                            <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal">
-                                <p class="font-semibold" data-i18n="spec_display">Display</p>
-                                <p class="text-[#6e6e73]" data-i18n="spec_display_value">6.7-inch Agen XDR display with 1-120Hz adaptive refresh.</p>
-                            </div>
-                            <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal">
-                                <p class="font-semibold" data-i18n="spec_camera">Camera</p>
-                                <p class="text-[#6e6e73]" data-i18n="spec_camera_value">Dual 48MP Fusion camera. 5x optical-quality zoom. 8K cinematic video.</p>
-                            </div>
-                            <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal">
-                                <p class="font-semibold" data-i18n="spec_chip">Chip</p>
-                                <p class="text-[#6e6e73]" data-i18n="spec_chip_value">A1 Fusion chip, built for on-device intelligence.</p>
-                            </div>
-                            <div class="spec-row grid sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6 reveal">
-                                <p class="font-semibold" data-i18n="spec_battery">Battery</p>
-                                <p class="text-[#6e6e73]" data-i18n="spec_battery_value">Up to 36 hours of video playback.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="bg-[#f5f5f7] text-center px-5 py-20 sm:py-28">
-                    <div class="max-w-[720px] mx-auto reveal">
-                        <p class="text-[14px] font-semibold text-[#6e45c2]" data-i18n="closing_kicker">Announced at the Agen Event</p>
-                        <h2 class="heading-xl mt-3" data-i18n="closing_title">See it first, on 31.05.2031.</h2>
-                        <p class="copy-lg mt-5" data-i18n="closing_body">AgenPhone 1 will be revealed at the Agen Event. Availability details follow the broadcast.</p>
-                        <div class="mt-8">
-                            <a href="#store" class="blue-link" data-i18n="phone_order_link">Order now <span class="arrow">&gt;</span></a>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- ═══════════ STORE PAGE (eigene volle Seite) ═══════════ -->
-            <div id="storePage" class="page" hidden>
-                <section class="store-strip">
-                    <p>Der erste Agen Store öffnet am 31.05.2031, 19:00</p>
-                    <div class="timer justify-center" role="timer" aria-live="off">
-                        <div class="timer-cell"><b id="sDays">00</b><span>Tage</span></div>
-                        <div class="timer-cell"><b id="sHours">00</b><span>Std.</span></div>
-                        <div class="timer-cell"><b id="sMins">00</b><span>Min.</span></div>
-                        <div class="timer-cell"><b id="sSecs">00</b><span>Sek.</span></div>
-                    </div>
-                </section>
-
-                <form id="orderForm" class="store-wrap" autocomplete="on">
-                    <div>
-                        <h1>Dein neues AgenPhone 1. <span class="soft">Genau so, wie du es willst.</span></h1>
-                        <p class="store-kicker">Black. Titan. Ohne Tasten. Ab 949 €.</p>
-
-                        <div class="store-preview" aria-hidden="true">
-                            <div class="pv-phone">
-                                <div class="pv-cams"><i></i><i></i></div>
-                                <div class="pv-brand">A</div>
-                            </div>
-                        </div>
-
-                        <!-- Farbe -->
-                        <div class="step">
-                            <h2>Farbe. <span class="soft">Black.</span></h2>
-                            <p class="hint">AgenPhone 1 ist in Mattschwarz Titan erhältlich.</p>
-                            <label class="card-opt">
-                                <span><span class="name">Black Titan</span><span class="sub">Matt, nahtlos, ohne Tasten</span></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="color" value="black" checked>
-                            </label>
-                        </div>
-
-                        <!-- Speicher -->
-                        <div class="step">
-                            <h2>Speicherplatz. <span class="soft">Wie viel brauchst du?</span></h2>
-                            <p class="hint">Die Monatsrate gilt für 24 Monate bei NoxuraFinance, 0 % eff. Zins p. a.</p>
-                            <label class="card-opt">
-                                <span><span class="name">256 GB</span><span class="sub">Basismodell</span></span>
-                                <span class="price"><b>949,00 €</b><small data-rate="256"></small></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="storage" value="256" checked>
-                            </label>
-                            <label class="card-opt">
-                                <span><span class="name">512 GB</span><span class="sub">Mehr Platz für Fotos und Videos</span></span>
-                                <span class="price"><b>1.099,00 €</b><small data-rate="512"></small></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="storage" value="512">
-                            </label>
-                            <label class="card-opt">
-                                <span><span class="name">1 TB</span><span class="sub">Für Profis und Vielfilmer</span></span>
-                                <span class="price"><b>1.299,00 €</b><small data-rate="1024"></small></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="storage" value="1024">
-                            </label>
-                        </div>
-
-                        <!-- Trade-In -->
-                        <div class="step">
-                            <h2>Trade-In. <span class="soft">Altgerät abgeben, Gutschrift erhalten.</span></h2>
-                            <p class="hint">Gutschrift von 50 € bis 350 €. Der endgültige Wert wird bei der Abgabe geprüft.</p>
-                            <label class="card-opt">
-                                <span><span class="name">Kein Eintausch</span></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="brand" value="none" checked>
-                            </label>
-                            <label class="card-opt">
-                                <span><span class="name">Apple-Gerät</span><span class="sub">z. B. iPhone, iPad</span></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="brand" value="apple">
-                            </label>
-                            <label class="card-opt">
-                                <span><span class="name">Samsung-Gerät</span><span class="sub">z. B. Galaxy S24</span></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="brand" value="samsung">
-                            </label>
-                            <label class="card-opt">
-                                <span><span class="name">Anderes Gerät</span></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="brand" value="other">
-                            </label>
-                            <div class="field-row two hidden-block" id="tradeFields">
-                                <label class="field-label">Modell
-                                    <input class="field" name="model" type="text" placeholder="z. B. Galaxy S24 oder iPhone 15 Pro">
-                                </label>
-                                <label class="field-label">Zustand
-                                    <select class="field" name="cond">
-                                        <option value="defekt">Defekt</option>
-                                        <option value="gut">Gut</option>
-                                        <option value="sehr_gut" selected>Sehr gut</option>
-                                        <option value="neu">Wie neu</option>
-                                    </select>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- Schutz -->
-                        <div class="step">
-                            <h2>Schutz. <span class="soft">Ganz entspannt bleiben.</span></h2>
-                            <label class="card-opt">
-                                <span><span class="name">Keine Zusatzabdeckung</span></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="care" value="none" checked>
-                            </label>
-                            <label class="card-opt">
-                                <span><span class="name">AgenCare+ mit Diebstahl und Verlust</span><span class="sub">Reparaturen, Austauschservice, Schutz bei Diebstahl</span></span>
-                                <span class="price"><b>129,00 €</b><small>einmalig</small></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="care" value="care">
-                            </label>
-                        </div>
-
-                        <!-- Lieferung -->
-                        <div class="step">
-                            <h2>Lieferung. <span class="soft">Wie möchtest du dein Gerät erhalten?</span></h2>
-                            <label class="card-opt">
-                                <span><span class="name">Abholung im Agen Hannover</span><span class="sub">Heute bestellen, im Store abholen. Kostenlos.</span></span>
-                                <span class="price"><b>0,00 €</b></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="delivery" value="pickup" checked>
-                            </label>
-                            <label class="card-opt">
-                                <span><span class="name">Lieferung nach Hause</span><span class="sub">Versand innerhalb von 1 bis 3 Werktagen</span></span>
-                                <span class="price"><b>9,90 €</b></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="delivery" value="home">
-                            </label>
-                            <div class="field-row hidden-block" id="addrWrap">
-                                <label class="field-label">Lieferadresse
-                                    <textarea class="field" name="address" rows="2" autocomplete="street-address"></textarea>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- Zahlung -->
-                        <div class="step">
-                            <h2>Zahlung. <span class="soft">Einmal oder in Raten.</span></h2>
-                            <label class="card-opt">
-                                <span><span class="name">Ratenzahlung über NoxuraFinance</span><span class="sub">24 Monate, 0 % eff. Zins p. a.</span></span>
-                                <span class="price"><b id="payRate">62,39 €/Monat</b></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="pay" value="finance" checked>
-                            </label>
-                            <label class="card-opt">
-                                <span><span class="name">Einmalzahlung</span></span>
-                                <span class="price"><b id="payOnce">949,00 €</b></span>
-                                <span class="radio-dot"></span>
-                                <input type="radio" name="pay" value="once">
-                            </label>
-                        </div>
-
-                        <!-- Daten -->
-                        <div class="step">
-                            <h2>Deine Daten. <span class="soft">Für die Bestellung.</span></h2>
-                            <div class="field-row two">
-                                <label class="field-label">Vollständiger Name
-                                    <input class="field" name="name" type="text" required autocomplete="name">
-                                </label>
-                                <label class="field-label">E-Mail
-                                    <input class="field" name="email" type="email" required autocomplete="email">
-                                </label>
-                            </div>
-                            <div class="field-row two">
-                                <label class="field-label">Telefon (optional)
-                                    <input class="field" name="phone" type="tel" autocomplete="tel">
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <aside class="store-aside">
-                        <div class="sum">
-                            <h3>Deine Auswahl</h3>
-                            <p class="model" id="sumModel">AgenPhone 1 · 256 GB · Black Titan</p>
-                            <p class="big" id="sumTotal">949,00 €</p>
-                            <p class="rate" id="sumRate">oder 62,39 €/Monat bei 24 Raten mit 0 % eff. Zins p. a.</p>
-
-                            <div style="margin-top:18px;">
-                                <div class="line"><span>AgenPhone 1</span><span id="lDevice">949,00 €</span></div>
-                                <div class="line"><span>AgenCare+</span><span id="lCare">0,00 €</span></div>
-                                <div class="line"><span>Lieferung</span><span id="lShip">0,00 €</span></div>
-                                <div class="line"><span>Trade-In Gutschrift</span><span id="lTrade">0,00 €</span></div>
-                                <div class="line total"><span>Gesamt</span><span id="lTotal">949,00 €</span></div>
-                            </div>
-
-                            <div class="pickup" id="pickupBox">
-                                <strong>Jetzt bestellen. Abholung im Store:</strong><br>
-                                Heute im Agen Hannover. Bestellung bis 16:00.
-                            </div>
-
-                            <button type="submit" class="btn">Jetzt bestellen</button>
-                            <div class="ok-box" id="orderDone"></div>
-                            <p class="fine">Demo: Es wird keine Zahlung ausgeführt und keine Bestellung an ein System übermittelt. Preise, Gutschriften und Raten sind Platzhalter.</p>
-                        </div>
-                    </aside>
-                </form>
-            </div>
-        </main>
-
-        <footer id="siteFooter" class="footer">
-            <div class="max-w-[980px] mx-auto px-5 py-8">
-                <p class="leading-relaxed" data-i18n="footer_note">AgenPhone 1 and AgenAero 1 will be announced at the Agen Event on 31 May 2031. Product specifications are subject to change.</p>
-                <div class="mt-5 pt-4 border-t border-black/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <p data-i18n="footer_copyright">Copyright 2031 Agen Technologies. All rights reserved.</p>
-                    <div class="flex gap-4">
-                        <button class="footer-button" type="button" onclick="openLegal('privacy')" data-i18n="footer_privacy">Privacy</button>
-                        <button class="footer-button" type="button" onclick="openLegal('terms')" data-i18n="footer_terms">Terms of Use</button>
-                        <button class="footer-button" type="button" onclick="openLegal('sales')" data-i18n="footer_sales">Sales and Refunds</button>
-                    </div>
-                </div>
-            </div>
-        </footer>
-
-        <!-- Footer legal details -->
-        <div id="legalModal" class="legal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalTitle" onclick="if(event.target===this) closeLegal()">
-            <div class="legal-panel">
-                <div class="flex items-start justify-between gap-6">
-                    <div>
-                        <p class="text-[12px] font-semibold uppercase tracking-[.16em] text-[#6e6e73]">Agen</p>
-                        <h2 id="legalTitle" class="mt-2 text-[28px] font-semibold tracking-[-.04em]">Privacy</h2>
-                    </div>
-                    <button type="button" class="legal-close shrink-0" onclick="closeLegal()" aria-label="Close legal details">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <path d="m6 6 12 12M18 6 6 18"/>
-                        </svg>
-                    </button>
-                </div>
-                <div id="legalBody" class="mt-6 text-[14px] leading-[1.55] text-[#424245]"></div>
-            </div>
+        <div class="step">
+          <h2>Farbe. <span class="soft" id="colorSoft">Black.</span></h2>
+          <p class="hint" id="colorHint">Mattschwarz Titan.</p>
+          <label class="card-opt">
+            <span><span class="name" id="colorName">Black Titan</span><span class="sub" id="colorSub">Matt, nahtlos, ohne Tasten</span></span>
+            <span class="radio-dot"></span>
+            <input type="radio" name="color" value="black" checked>
+          </label>
         </div>
 
-        <script>
-            const t = {
-                en: {
-                    banner_date: "31.05.2031. See what is next.",
-                    nav_home: "Home",
-                    nav_store: "Store",
-                    nav_support: "Support",
-                    search_placeholder: "Search Agen",
-                    search_close: "Cancel",
-                    event_title: "Introducing AgenPhone 1 and AgenAero 1.",
-                    event_stream: "Streaming live from Izmir · 31 May 2031, 19:00 Turkish Time",
-                    timer_label: "The event begins in",
-                    unit_days: "Days",
-                    unit_hours: "Hours",
-                    unit_mins: "Minutes",
-                    unit_secs: "Seconds",
-                    lineup_title: "Get to know the lineup.",
-                    lineup_sub: "Two new products. Announced at the Agen Event.",
-                    tag_new: "New",
-                    phone_tag: "Black. Seamless. Buttonless.",
-                    aero_tag: "Headphones. Sound without limits.",
-                    tile_phone_link: "Learn more <span class='arrow'>&gt;</span>",
-                    details_kicker: "Agen Event",
-                    details_title: "One morning. Everything new.",
-                    details_body: "Join us on 31 May 2031 at 19:00 Turkish Time for the reveal of AgenPhone 1 and AgenAero 1. The stream is open to everyone.",
-                    details_when: "Saturday, 31 May 2031 · 19:00 Turkish Time",
-                    details_where: "Streaming live from Izmir",
-                    subnav_design: "Design",
-                    subnav_camera: "Camera",
-                    product_specs: "Tech Specs",
-                    phone_kicker: "AgenPhone 1",
-                    phone_title: "Black. And nothing else.",
-                    phone_sub: "Seamless titanium. No buttons. Announced at the Agen Event.",
-                    phone_order_link: "Order now",
-                    phone_specs_link: "Tech Specs <span class='arrow'>&gt;</span>",
-                    design_kicker: "Black. One piece.",
-                    design_title: "Nothing gets in the way.",
-                    design_body: "AgenPhone 1 is milled from a single block of recycled titanium and finished in an impossibly deep Matte Black. No seams. No physical buttons. Only the essentials.",
-                    touch_kicker: "Touch without a button.",
-                    touch_title: "The edge, reimagined.",
-                    touch_body: "A responsive haptic edge senses pressure, slides and gestures. It gives you the satisfying certainty of a button, with nothing to interrupt the form.",
-                    camera_kicker: "A new point of view.",
-                    camera_title: "Dual 48MP Fusion camera.",
-                    camera_body: "More light. More detail. More of the moments that only happen once. The new Fusion system combines two pro cameras into a single effortless experience.",
-                    specs_kicker: "AgenPhone 1",
-                    specs_title: "In a word, remarkable.",
-                    spec_finish: "Finish",
-                    spec_finish_value: "Matte Black titanium. Seamless, buttonless sides.",
-                    spec_display: "Display",
-                    spec_display_value: "6.7-inch Agen XDR display with 1-120Hz adaptive refresh.",
-                    spec_camera: "Camera",
-                    spec_camera_value: "Dual 48MP Fusion camera. 5x optical-quality zoom. 8K cinematic video.",
-                    spec_chip: "Chip",
-                    spec_chip_value: "A1 Fusion chip, built for on-device intelligence.",
-                    spec_battery: "Battery",
-                    spec_battery_value: "Up to 36 hours of video playback.",
-                    closing_kicker: "Announced at the Agen Event",
-                    closing_title: "See it first, on 31.05.2031.",
-                    closing_body: "AgenPhone 1 will be revealed at the Agen Event. Availability details follow the broadcast.",
-                    footer_note: "AgenPhone 1 and AgenAero 1 will be announced at the Agen Event on 31 May 2031. Product specifications are subject to change.",
-                    footer_copyright: "Copyright 2031 Agen Technologies. All rights reserved.",
-                    footer_privacy: "Privacy",
-                    footer_terms: "Terms of Use",
-                    footer_sales: "Sales and Refunds",
-                    count_tpl: (d, h, m, s) => `${d} days, ${h} hours, ${m} minutes, ${s} seconds`
-                },
-                de: {
-                    banner_date: "31.05.2031. Erlebe, was als Nächstes kommt.",
-                    nav_home: "Startseite",
-                    nav_store: "Store",
-                    nav_support: "Support",
-                    search_placeholder: "Agen durchsuchen",
-                    search_close: "Abbrechen",
-                    event_title: "Wir stellen vor: AgenPhone 1 und AgenAero 1.",
-                    event_stream: "Live aus Izmir · 31. Mai 2031, 19:00 Uhr (türkische Zeit)",
-                    timer_label: "Das Event beginnt in",
-                    unit_days: "Tage",
-                    unit_hours: "Std.",
-                    unit_mins: "Min.",
-                    unit_secs: "Sek.",
-                    lineup_title: "Lerne das Line-up kennen.",
-                    lineup_sub: "Zwei neue Produkte. Vorgestellt beim Agen Event.",
-                    tag_new: "Neu",
-                    phone_tag: "Black. Nahtlos. Ohne Tasten.",
-                    aero_tag: "Kopfhörer. Klang ohne Grenzen.",
-                    tile_phone_link: "Mehr erfahren <span class='arrow'>&gt;</span>",
-                    details_kicker: "Agen Event",
-                    details_title: "Ein Vormittag. Alles ist neu.",
-                    details_body: "Sei am 31. Mai 2031 um 19:00 Uhr türkischer Zeit dabei, wenn wir AgenPhone 1 und AgenAero 1 vorstellen. Der Stream ist für alle offen.",
-                    details_when: "Samstag, 31. Mai 2031 · 19:00 Uhr (türkische Zeit)",
-                    details_where: "Live aus Izmir",
-                    subnav_design: "Design",
-                    subnav_camera: "Kamera",
-                    product_specs: "Technische Daten",
-                    phone_kicker: "AgenPhone 1",
-                    phone_title: "Black. Und nichts sonst.",
-                    phone_sub: "Nahtloses Titan. Keine Tasten. Vorgestellt beim Agen Event.",
-                    phone_order_link: "Jetzt bestellen",
-                    phone_specs_link: "Technische Daten <span class='arrow'>&gt;</span>",
-                    design_kicker: "Black. Aus einem Stück.",
-                    design_title: "Nichts steht im Weg.",
-                    design_body: "AgenPhone 1 wird aus einem einzigen Block recyceltem Titan gefertigt und in tiefem Mattschwarz veredelt. Keine Nähte. Keine physischen Tasten. Nur das Wesentliche.",
-                    touch_kicker: "Touch ohne Taste.",
-                    touch_title: "Die Kante, neu gedacht.",
-                    touch_body: "Eine reaktive haptische Kante erkennt Druck, Wischen und Gesten. Sie vermittelt die Sicherheit einer Taste, ohne die Form zu unterbrechen.",
-                    camera_kicker: "Ein neuer Blickwinkel.",
-                    camera_title: "Dual 48MP Fusion Kamera.",
-                    camera_body: "Mehr Licht. Mehr Details. Mehr von den Momenten, die nur einmal passieren. Das neue Fusion System vereint zwei Pro Kameras zu einem mühelosen Erlebnis.",
-                    specs_kicker: "AgenPhone 1",
-                    specs_title: "Mit einem Wort: bemerkenswert.",
-                    spec_finish: "Finish",
-                    spec_finish_value: "Titan in Mattschwarz. Nahtlose Seiten ohne Tasten.",
-                    spec_display: "Display",
-                    spec_display_value: "6,7-Zoll Agen XDR Display mit 1-120 Hz adaptiver Aktualisierung.",
-                    spec_camera: "Kamera",
-                    spec_camera_value: "Dual 48MP Fusion Kamera. 5x Zoom in optischer Qualität. 8K Video.",
-                    spec_chip: "Chip",
-                    spec_chip_value: "A1 Fusion Chip, entwickelt für Intelligence auf dem Gerät.",
-                    spec_battery: "Akku",
-                    spec_battery_value: "Bis zu 36 Stunden Videowiedergabe.",
-                    closing_kicker: "Vorgestellt beim Agen Event",
-                    closing_title: "Erlebe es zuerst, am 31.05.2031.",
-                    closing_body: "AgenPhone 1 wird beim Agen Event vorgestellt. Details zur Verfügbarkeit folgen nach der Übertragung.",
-                    footer_note: "AgenPhone 1 und AgenAero 1 werden beim Agen Event am 31. Mai 2031 vorgestellt. Produktspezifikationen können sich ändern.",
-                    footer_copyright: "Copyright 2031 Agen Technologies. Alle Rechte vorbehalten.",
-                    footer_privacy: "Datenschutz",
-                    footer_terms: "Nutzungsbedingungen",
-                    footer_sales: "Verkauf und Rückgabe",
-                    count_tpl: (d, h, m, s) => `${d} Tage, ${h} Stunden, ${m} Minuten, ${s} Sekunden`
-                },
-                tr: {
-                    banner_date: "31.05.2031. Sırada ne var, görün.",
-                    nav_home: "Ana Sayfa",
-                    nav_store: "Mağaza",
-                    nav_support: "Destek",
-                    search_placeholder: "Agen'de ara",
-                    search_close: "Vazgeç",
-                    event_title: "AgenPhone 1 ve AgenAero 1 tanıtılıyor.",
-                    event_stream: "İzmir'den canlı · 31 Mayıs 2031, 19:00 (Türkiye Saati)",
-                    timer_label: "Etkinlik başlıyor",
-                    unit_days: "Gün",
-                    unit_hours: "Saat",
-                    unit_mins: "Dakika",
-                    unit_secs: "Saniye",
-                    lineup_title: "Seriyi tanıyın.",
-                    lineup_sub: "İki yeni ürün. Agen Etkinliği'nde tanıtıldı.",
-                    tag_new: "Yeni",
-                    phone_tag: "Black. Dikişsiz. Düğmesiz.",
-                    aero_tag: "Kulaklık. Sınırsız ses.",
-                    tile_phone_link: "Daha fazla bilgi <span class='arrow'>&gt;</span>",
-                    details_kicker: "Agen Etkinliği",
-                    details_title: "Tek sabah. Her şey yeni.",
-                    details_body: "AgenPhone 1 ve AgenAero 1'in tanıtımı için 31 Mayıs 2031, 19:00'da (Türkiye Saati) bize katılın. Yayın herkese açık.",
-                    details_when: "Cumartesi, 31 Mayıs 2031 · 19:00 (Türkiye Saati)",
-                    details_where: "İzmir'den canlı yayın",
-                    subnav_design: "Tasarım",
-                    subnav_camera: "Kamera",
-                    product_specs: "Teknik Özellikler",
-                    phone_kicker: "AgenPhone 1",
-                    phone_title: "Black. Başka hiçbir şey.",
-                    phone_sub: "Dikişsiz titanyum. Düğme yok. Agen Etkinliği'nde tanıtıldı.",
-                    phone_order_link: "Şimdi sipariş ver",
-                    phone_specs_link: "Teknik Özellikler <span class='arrow'>&gt;</span>",
-                    design_kicker: "Black. Tek parça.",
-                    design_title: "Hiçbir şey yoluna çıkmaz.",
-                    design_body: "AgenPhone 1, tek parça geri dönüştürülmüş titanyumdan işlenir ve derin Mat Siyah ile tamamlanır. Ek yeri yok. Fiziksel düğme yok. Sadece gerekli olan.",
-                    touch_kicker: "Düğmesiz dokunuş.",
-                    touch_title: "Kenar yeniden tasarlandı.",
-                    touch_body: "Duyarlı haptik kenar basıncı, kaydırmaları ve hareketleri algılar. Forma hiçbir şey eklemeden düğmenin verdiği güveni hissettirir.",
-                    camera_kicker: "Yeni bir bakış açısı.",
-                    camera_title: "Çift 48MP Fusion kamera.",
-                    camera_body: "Daha fazla ışık. Daha fazla detay. Yalnızca bir kez yaşanan anlardan daha fazlası. Yeni Fusion sistem iki pro kamerayı tek ve zahmetsiz bir deneyimde birleştirir.",
-                    specs_kicker: "AgenPhone 1",
-                    specs_title: "Tek kelimeyle: dikkat çekici.",
-                    spec_finish: "Renk",
-                    spec_finish_value: "Mat Siyah titanyum. Dikişsiz, düğmesiz kenarlar.",
-                    spec_display: "Ekran",
-                    spec_display_value: "1-120 Hz uyarlanabilir yenilemeli 6,7 inç Agen XDR ekran.",
-                    spec_camera: "Kamera",
-                    spec_camera_value: "Çift 48MP Fusion kamera. 5x optik kalitede zoom. 8K video.",
-                    spec_chip: "Çip",
-                    spec_chip_value: "Cihaz içi zeka için üretilmiş A1 Fusion çip.",
-                    spec_battery: "Pil",
-                    spec_battery_value: "36 saate kadar video oynatma.",
-                    closing_kicker: "Agen Etkinliği'nde tanıtıldı",
-                    closing_title: "Önce sen gör, 31.05.2031'de.",
-                    closing_body: "AgenPhone 1, Agen Etkinliği'nde tanıtılacak. Satış detayları yayından sonra paylaşılacak.",
-                    footer_note: "AgenPhone 1 ve AgenAero 1, 31 Mayıs 2031 Agen Etkinliği'nde tanıtılacak. Ürün özellikleri değişebilir.",
-                    footer_copyright: "Telif Hakkı 2031 Agen Technologies. Tüm hakları saklıdır.",
-                    footer_privacy: "Gizlilik",
-                    footer_terms: "Kullanım Koşulları",
-                    footer_sales: "Satış ve İadeler",
-                    count_tpl: (d, h, m, s) => `${d} gün, ${h} saat, ${m} dakika, ${s} saniye`
-                }
-            };
+        <div class="step">
+          <h2>Speicherplatz. <span class="soft">Wie viel brauchst du?</span></h2>
+          <p class="hint">Monatsrate über 24 Monate bei NoxuraFinance, 0 % eff. Zins p. a.</p>
+          <div id="storageOpts"></div>
+        </div>
 
-            const legalCopy = {
-                en: {
-                    privacy: { title: "Privacy", body: "<p>At Agen, privacy is a fundamental human right. We collect only the information needed to operate this demonstration website, such as your selected language stored in your browser.</p><p class='mt-4'>Order forms on this demo site are not sent anywhere and no payment, account or personal data is processed or stored.</p>" },
-                    terms: { title: "Terms of Use", body: "<p>This Agen Event website is a design concept and is provided for demonstration purposes only. Product names, specifications, imagery, dates and availability shown here are illustrative and may change.</p><p class='mt-4'>By using this site, you agree not to misuse its content or attempt to interfere with its operation.</p>" },
-                    sales: { title: "Sales and Refunds", body: "<p>The order flow on this site is a demonstration. No payment is charged, no reservation is made and no shipment is created.</p><p class='mt-4'>Final availability, pricing, financing, trade-in and refund terms will be announced after the Agen Event on 31 May 2031.</p>" }
-                },
-                de: {
-                    privacy: { title: "Datenschutz", body: "<p>Bei Agen ist Datenschutz ein grundlegendes Menschenrecht. Wir speichern für diese Demonstrationswebsite nur die in deinem Browser gewählte Sprache.</p><p class='mt-4'>Bestellformulare auf dieser Demoseite werden nirgendwohin übermittelt. Es werden keine Zahlungs-, Konto- oder personenbezogenen Daten verarbeitet oder gespeichert.</p>" },
-                    terms: { title: "Nutzungsbedingungen", body: "<p>Diese Agen Event Website ist ein Designkonzept und dient nur zu Demonstrationszwecken. Produktnamen, Spezifikationen, Bilder, Daten und Verfügbarkeiten sind beispielhaft und können sich ändern.</p><p class='mt-4'>Durch die Nutzung dieser Website stimmst du zu, ihre Inhalte nicht missbräuchlich zu verwenden oder ihren Betrieb zu stören.</p>" },
-                    sales: { title: "Verkauf und Rückgabe", body: "<p>Der Bestellablauf auf dieser Website ist eine Demonstration. Es wird keine Zahlung abgebucht, keine Reservierung vorgenommen und keine Lieferung erstellt.</p><p class='mt-4'>Endgültige Verfügbarkeit, Preise, Finanzierung, Trade-In und Rückgabebedingungen werden nach dem Agen Event am 31. Mai 2031 bekannt gegeben.</p>" }
-                },
-                tr: {
-                    privacy: { title: "Gizlilik", body: "<p>Agen'de gizlilik temel bir insan hakkıdır. Bu demo web sitesi için yalnızca tarayıcınızda saklanan dil tercihini topluyoruz.</p><p class='mt-4'>Bu demo sitedeki sipariş formları hiçbir yere gönderilmez; ödeme, hesap veya kişisel veri işlenmez ya da saklanmaz.</p>" },
-                    terms: { title: "Kullanım Koşulları", body: "<p>Bu Agen Etkinliği sitesi bir tasarım konseptidir ve yalnızca tanıtım amacıyla sunulmuştur. Ürün adları, teknik özellikler, görseller, tarihler ve uygunluk bilgileri örnek niteliğindedir ve değişebilir.</p><p class='mt-4'>Bu siteyi kullanarak içeriğini kötüye kullanmamayı veya işleyişine müdahale etmemeyi kabul edersiniz.</p>" },
-                    sales: { title: "Satış ve İadeler", body: "<p>Bu sitedeki sipariş akışı bir demodur. Ödeme alınmaz, rezervasyon yapılmaz ve gönderim oluşturulmaz.</p><p class='mt-4'>Nihai uygunluk, fiyatlandırma, finansman, takas ve iade koşulları 31 Mayıs 2031 Agen Etkinliği'nden sonra duyurulacaktır.</p>" }
-                }
-            };
+        <div class="step">
+          <h2>Trade-In. <span class="soft">Altgerät abgeben, Gutschrift erhalten.</span></h2>
+          <p class="hint">Gutschrift von 50 € bis 350 €. Der endgültige Wert wird bei der Abgabe geprüft.</p>
+          <label class="card-opt"><span><span class="name">Kein Eintausch</span></span><span class="radio-dot"></span><input type="radio" name="brand" value="none" checked></label>
+          <label class="card-opt"><span><span class="name">Apple-Gerät</span><span class="sub">z. B. iPhone, iPad</span></span><span class="radio-dot"></span><input type="radio" name="brand" value="apple"></label>
+          <label class="card-opt"><span><span class="name">Samsung-Gerät</span><span class="sub">z. B. Galaxy S24, Galaxy Tab</span></span><span class="radio-dot"></span><input type="radio" name="brand" value="samsung"></label>
+          <label class="card-opt"><span><span class="name">Anderes Gerät</span></span><span class="radio-dot"></span><input type="radio" name="brand" value="other"></label>
+          <div class="field-row two hidden-block" id="tradeFields">
+            <label class="field-label">Modell
+              <input class="field" name="model" type="text" placeholder="z. B. Galaxy S24 oder iPhone 15 Pro">
+            </label>
+            <label class="field-label">Zustand
+              <select class="field" name="cond">
+                <option value="defekt">Defekt</option>
+                <option value="gut">Gut</option>
+                <option value="sehr_gut" selected>Sehr gut</option>
+                <option value="neu">Wie neu</option>
+              </select>
+            </label>
+          </div>
+        </div>
 
-            /* ══ Store-Konfiguration ══ */
-            const PRICES = { 256: 949, 512: 1099, 1024: 1299 };
-            const CARE = 129;
-            const SHIP = { pickup: 0, home: 9.9 };
-            const TRADE = { defekt: 50, gut: 150, sehr_gut: 250, neu: 350 };
-            const RATE_FACTOR = 62.39 / 949;   // 62,39 € / Monat bei 949 €
-            const LAUNCH = new Date("2031-05-31T19:00:00+03:00").getTime();
+        <div class="step">
+          <h2>Schutz. <span class="soft">Ganz entspannt bleiben.</span></h2>
+          <label class="card-opt"><span><span class="name">Keine Zusatzabdeckung</span></span><span class="radio-dot"></span><input type="radio" name="care" value="none" checked></label>
+          <label class="card-opt">
+            <span><span class="name">AgenCare+ mit Diebstahl und Verlust</span><span class="sub">Reparaturen, Austauschservice, Schutz bei Diebstahl</span></span>
+            <span class="price"><b id="careLabel">129,00 €</b><small>einmalig</small></span>
+            <span class="radio-dot"></span>
+            <input type="radio" name="care" value="care">
+          </label>
+        </div>
 
-            let lang = localStorage.getItem("agen-language") || "en";
-            const pad = n => String(n).padStart(2, "0");
-            const eur = n => new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(n);
+        <div class="step">
+          <h2>Lieferung. <span class="soft">Wie möchtest du dein Gerät erhalten?</span></h2>
+          <label class="card-opt">
+            <span><span class="name">Abholung im Agen Hannover</span><span class="sub">Heute bestellen, im Store abholen. Kostenlos.</span></span>
+            <span class="price"><b>0,00 €</b></span>
+            <span class="radio-dot"></span>
+            <input type="radio" name="delivery" value="pickup" checked>
+          </label>
+          <label class="card-opt">
+            <span><span class="name">Lieferung nach Hause</span><span class="sub">Versand innerhalb von 1 bis 3 Werktagen</span></span>
+            <span class="price"><b>9,90 €</b></span>
+            <span class="radio-dot"></span>
+            <input type="radio" name="delivery" value="home">
+          </label>
+          <div class="field-row hidden-block" id="addrWrap">
+            <label class="field-label">Lieferadresse
+              <textarea class="field" name="address" rows="2" autocomplete="street-address"></textarea>
+            </label>
+          </div>
+        </div>
 
-            function applyLanguage(next) {
-                lang = t[next] ? next : "en";
-                localStorage.setItem("agen-language", lang);
-                document.documentElement.lang = lang;
-                document.getElementById("languageSelect").value = lang;
-                const d = t[lang];
-                document.querySelectorAll("[data-i18n]").forEach(el => {
-                    const v = d[el.dataset.i18n] ?? t.en[el.dataset.i18n];
-                    if (v !== undefined) el.innerHTML = v;
-                });
-                document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-                    const v = d[el.dataset.i18nPlaceholder] ?? t.en[el.dataset.i18nPlaceholder];
-                    if (v) el.placeholder = v;
-                });
-                tick();
-            }
+        <div class="step">
+          <h2>Zahlung. <span class="soft">Einmal oder in Raten.</span></h2>
+          <label class="card-opt">
+            <span><span class="name">Ratenzahlung über NoxuraFinance</span><span class="sub">24 Monate, 0 % eff. Zins p. a.</span></span>
+            <span class="price"><b class="amount" id="payRate">—</b></span>
+            <span class="radio-dot"></span>
+            <input type="radio" name="pay" value="finance" checked>
+          </label>
+          <label class="card-opt">
+            <span><span class="name">Einmalzahlung</span></span>
+            <span class="price"><b class="amount" id="payOnce">—</b></span>
+            <span class="radio-dot"></span>
+            <input type="radio" name="pay" value="once">
+          </label>
+        </div>
 
-            function tick() {
-                let ms = LAUNCH - Date.now();
-                if (ms < 0) ms = 0;
-                const d = Math.floor(ms / 864e5),
-                      h = Math.floor(ms % 864e5 / 36e5),
-                      m = Math.floor(ms % 36e5 / 6e4),
-                      s = Math.floor(ms % 6e4 / 1e3);
-                const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-                ["", "2"].forEach(x => {});
-                set("dDays", pad(d)); set("dHours", pad(h)); set("dMins", pad(m)); set("dSecs", pad(s));
-                set("sDays", pad(d)); set("sHours", pad(h)); set("sMins", pad(m)); set("sSecs", pad(s));
-                set("bannerCount", `${pad(d)}:${pad(h)}:${pad(m)}:${pad(s)}`);
-                set("inlineCount", t[lang].count_tpl(d, pad(h), pad(m), pad(s)));
-            }
-            setInterval(tick, 1000);
+        <div class="step">
+          <h2>Deine Daten. <span class="soft">Für die Bestellung.</span></h2>
+          <div class="field-row two">
+            <label class="field-label">Vollständiger Name<input class="field" name="name" type="text" required autocomplete="name"></label>
+            <label class="field-label">E-Mail<input class="field" name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <div class="field-row two">
+            <label class="field-label">Telefon (optional)<input class="field" name="phone" type="tel" autocomplete="tel"></label>
+          </div>
+        </div>
+      </div>
 
-            /* ══ Store-Logik ══ */
-            const orderForm = document.getElementById("orderForm");
+      <aside class="store-aside">
+        <div class="sum">
+          <h3>Deine Auswahl</h3>
+          <p class="model" id="sumModel">AgenPhone 1 · 256 GB · Black Titan</p>
+          <p class="big amount" id="sumTotal">—</p>
+          <p class="rate amount" id="sumRate">—</p>
+          <div style="margin-top:18px;">
+            <div class="line"><span id="lDeviceName">AgenPhone 1</span><span id="lDevice">—</span></div>
+            <div class="line"><span>AgenCare+</span><span id="lCare">0,00 €</span></div>
+            <div class="line"><span>Lieferung</span><span id="lShip">0,00 €</span></div>
+            <div class="line"><span>Trade-In Gutschrift</span><span id="lTrade">0,00 €</span></div>
+            <div class="line total"><span>Gesamt</span><span id="lTotal">—</span></div>
+          </div>
+          <div class="pickup" id="pickupBox"></div>
+          <button type="submit" class="btn">Jetzt bestellen</button>
+          <div class="ok-box" id="orderDone"></div>
+          <p class="fine">Demo: Es wird keine Zahlung ausgeführt und keine Bestellung an ein System übermittelt. Preise, Gutschriften und Raten sind Platzhalter.</p>
+        </div>
+      </aside>
+    </form>
+  </div>
+</main>
 
-            function calc() {
-                const storage = orderForm.storage.value;
-                const brand = orderForm.brand.value;
-                const cond = orderForm.cond.value;
-                const care = orderForm.care.value === "care";
-                const delivery = orderForm.delivery.value;
-                const pay = orderForm.pay.value;
+<footer class="footer">
+  <div class="max-w-[980px] mx-auto px-5 py-8">
+    <p class="leading-relaxed" data-i18n="footer_note">AgenPhone 1, AgenTab and AgenAero 1 will be announced at the Agen Event on 31 May 2031. Product specifications are subject to change.</p>
+    <div class="mt-5 pt-4 border-t border-black/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <p data-i18n="footer_copyright">Copyright 2031 Agen Technologies. All rights reserved.</p>
+      <div class="flex gap-4">
+        <button class="footer-button" type="button" onclick="openLegal('privacy')" data-i18n="footer_privacy">Privacy</button>
+        <button class="footer-button" type="button" onclick="openLegal('terms')" data-i18n="footer_terms">Terms of Use</button>
+        <button class="footer-button" type="button" onclick="openLegal('sales')" data-i18n="footer_sales">Sales and Refunds</button>
+      </div>
+    </div>
+  </div>
+</footer>
 
-                const device = PRICES[storage];
-                const careCost = care ? CARE : 0;
-                const ship = SHIP[delivery];
-                const trade = brand === "none" ? 0 : (TRADE[cond] || 0);
-                const total = Math.max(0, device + careCost + ship - trade);
-                const monthly = Math.round(total * RATE_FACTOR * 100) / 100;
+<div id="legalModal" class="legal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalTitle" onclick="if(event.target===this) closeLegal()">
+  <div class="legal-panel">
+    <div class="flex items-start justify-between gap-6">
+      <div>
+        <p class="text-[12px] font-semibold uppercase tracking-[.16em] text-[#6e6e73]">Agen</p>
+        <h2 id="legalTitle" class="mt-2 text-[28px] font-semibold tracking-[-.04em]">Privacy</h2>
+      </div>
+      <button type="button" class="legal-close shrink-0" onclick="closeLegal()" aria-label="Close legal details">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="legalBody" class="mt-6 text-[14px] leading-[1.55] text-[#424245]"></div>
+  </div>
+</div>
 
-                // Raten auf den Speicherkarten (nur Gerätepreis)
-                document.querySelectorAll("[data-rate]").forEach(el => {
-                    const p = PRICES[el.dataset.rate];
-                    el.textContent = `oder ${eur(Math.round(p * RATE_FACTOR * 100) / 100)}/Monat`;
-                });
+<script>
+  /* ══ Texte (Startseite / Event) ══ */
+  const t = {
+    en: {
+      nav_home: "Home", nav_store: "Store", nav_support: "Support",
+      search_close: "Cancel",
+      store_opens: "First Agen Store opens at 31.05.2031, 19:00",
+      unit_days: "Days", unit_hours: "Hours", unit_mins: "Minutes", unit_secs: "Seconds",
+      event_title: "Introducing AgenPhone 1, AgenTab and AgenAero 1.",
+      event_stream: "Streaming live from Izmir · 31 May 2031, 19:00 Turkish Time",
+      timer_label: "The event begins in",
+      lineup_title: "Get to know the lineup.",
+      lineup_sub: "Three new products. Announced at the Agen Event.",
+      tag_new: "New",
+      phone_tag: "Black. Seamless. Buttonless.",
+      tab_tag: "A buttonless canvas. From 549 €.",
+      aero_tag: "Headphones. Sound without limits.",
+      tile_phone_link: "Learn more <span class='arrow'>&gt;</span>",
+      tile_tab_link: "Learn more <span class='arrow'>&gt;</span>",
+      details_kicker: "Agen Event",
+      details_title: "One morning. Everything new.",
+      details_body: "Join us on 31 May 2031 at 19:00 Turkish Time for the reveal of AgenPhone 1, AgenTab and AgenAero 1. The stream is open to everyone.",
+      details_when: "Saturday, 31 May 2031 · 19:00 Turkish Time",
+      details_where: "Streamed live from Izmir",
+      footer_note: "AgenPhone 1, AgenTab and AgenAero 1 will be announced at the Agen Event on 31 May 2031. Product specifications are subject to change.",
+      footer_copyright: "Copyright 2031 Agen Technologies. All rights reserved.",
+      footer_privacy: "Privacy", footer_terms: "Terms of Use", footer_sales: "Sales and Refunds",
+      count_tpl: (d, h, m, s) => `${d} days, ${h} hours, ${m} minutes, ${s} seconds`
+    },
+    de: {
+      nav_home: "Startseite", nav_store: "Store", nav_support: "Support",
+      search_close: "Abbrechen",
+      store_opens: "Der erste Agen Store öffnet am 31.05.2031, 19:00",
+      unit_days: "Tage", unit_hours: "Std.", unit_mins: "Min.", unit_secs: "Sek.",
+      event_title: "Wir stellen vor: AgenPhone 1, AgenTab und AgenAero 1.",
+      event_stream: "Live aus Izmir · 31. Mai 2031, 19:00 Uhr (türkische Zeit)",
+      timer_label: "Das Event beginnt in",
+      lineup_title: "Lerne das Line-up kennen.",
+      lineup_sub: "Drei neue Produkte. Vorgestellt beim Agen Event.",
+      tag_new: "Neu",
+      phone_tag: "Black. Nahtlos. Ohne Tasten.",
+      tab_tag: "Eine Leinwand ohne Tasten. Ab 549 €.",
+      aero_tag: "Kopfhörer. Klang ohne Grenzen.",
+      tile_phone_link: "Mehr erfahren <span class='arrow'>&gt;</span>",
+      tile_tab_link: "Mehr erfahren <span class='arrow'>&gt;</span>",
+      details_kicker: "Agen Event",
+      details_title: "Ein Vormittag. Alles ist neu.",
+      details_body: "Sei am 31. Mai 2031 um 19:00 Uhr türkischer Zeit dabei, wenn wir AgenPhone 1, AgenTab und AgenAero 1 vorstellen. Der Stream ist für alle offen.",
+      details_when: "Samstag, 31. Mai 2031 · 19:00 Uhr (türkische Zeit)",
+      details_where: "Live aus Izmir",
+      footer_note: "AgenPhone 1, AgenTab und AgenAero 1 werden beim Agen Event am 31. Mai 2031 vorgestellt. Produktspezifikationen können sich ändern.",
+      footer_copyright: "Copyright 2031 Agen Technologies. Alle Rechte vorbehalten.",
+      footer_privacy: "Datenschutz", footer_terms: "Nutzungsbedingungen", footer_sales: "Verkauf und Rückgabe",
+      count_tpl: (d, h, m, s) => `${d} Tage, ${h} Stunden, ${m} Minuten, ${s} Sekunden`
+    },
+    tr: {
+      nav_home: "Ana Sayfa", nav_store: "Mağaza", nav_support: "Destek",
+      search_close: "Vazgeç",
+      store_opens: "İlk Agen Mağaza 31.05.2031, 19:00'da açılıyor",
+      unit_days: "Gün", unit_hours: "Saat", unit_mins: "Dakika", unit_secs: "Saniye",
+      event_title: "AgenPhone 1, AgenTab ve AgenAero 1 tanıtılıyor.",
+      event_stream: "İzmir'den canlı · 31 Mayıs 2031, 19:00 (Türkiye Saati)",
+      timer_label: "Etkinlik başlıyor",
+      lineup_title: "Seriyi tanıyın.",
+      lineup_sub: "Üç yeni ürün. Agen Etkinliği'nde tanıtıldı.",
+      tag_new: "Yeni",
+      phone_tag: "Black. Dikişsiz. Düğmesiz.",
+      tab_tag: "Düğmesiz bir tuval. 549 €'dan.",
+      aero_tag: "Kulaklık. Sınırsız ses.",
+      tile_phone_link: "Daha fazla bilgi <span class='arrow'>&gt;</span>",
+      tile_tab_link: "Daha fazla bilgi <span class='arrow'>&gt;</span>",
+      details_kicker: "Agen Etkinliği",
+      details_title: "Tek sabah. Her şey yeni.",
+      details_body: "AgenPhone 1, AgenTab ve AgenAero 1'in tanıtımı için 31 Mayıs 2031, 19:00'da (Türkiye Saati) bize katılın.",
+      details_when: "Cumartesi, 31 Mayıs 2031 · 19:00 (Türkiye Saati)",
+      details_where: "İzmir'den canlı yayın",
+      footer_note: "AgenPhone 1, AgenTab ve AgenAero 1, 31 Mayıs 2031 Agen Etkinliği'nde tanıtılacak.",
+      footer_copyright: "Telif Hakkı 2031 Agen Technologies. Tüm hakları saklıdır.",
+      footer_privacy: "Gizlilik", footer_terms: "Kullanım Koşulları", footer_sales: "Satış ve İadeler",
+      count_tpl: (d, h, m, s) => `${d} gün, ${h} saat, ${m} dakika, ${s} saniye`
+    }
+  };
 
-                const modelName = { 256: "256 GB", 512: "512 GB", 1024: "1 TB" }[storage];
-                document.getElementById("sumModel").textContent = `AgenPhone 1 · ${modelName} · Black Titan`;
-                document.getElementById("sumTotal").textContent = eur(total);
-                document.getElementById("sumRate").textContent = pay === "finance"
-                    ? `oder ${eur(monthly)}/Monat bei 24 Raten mit 0 % eff. Zins p. a.`
-                    : "Einmalzahlung";
-                document.getElementById("lDevice").textContent = eur(device);
-                document.getElementById("lCare").textContent = eur(careCost);
-                document.getElementById("lShip").textContent = eur(ship);
-                document.getElementById("lTrade").textContent = trade ? "−" + eur(trade) : eur(0);
-                document.getElementById("lTotal").textContent = eur(total);
-                document.getElementById("payRate").textContent = `${eur(monthly)}/Monat`;
-                document.getElementById("payOnce").textContent = eur(total);
+  const legalCopy = {
+    privacy: { title: "Privacy", body: "<p>At Agen, privacy is a fundamental human right. We collect only the information needed to operate this demonstration website, such as your selected language stored in your browser.</p><p class='mt-4'>Order forms on this demo site are not sent anywhere and no payment, account or personal data is processed or stored.</p>" },
+    terms: { title: "Terms of Use", body: "<p>This Agen Event website is a design concept and is provided for demonstration purposes only. Product names, specifications, imagery, dates and availability shown here are illustrative and may change.</p><p class='mt-4'>By using this site, you agree not to misuse its content or attempt to interfere with its operation.</p>" },
+    sales: { title: "Sales and Refunds", body: "<p>The order flow on this site is a demonstration. No payment is charged, no reservation is made and no shipment is created.</p><p class='mt-4'>Final availability, pricing, financing, trade-in and refund terms will be announced after the Agen Event on 31 May 2031.</p>" }
+  };
 
-                document.getElementById("pickupBox").innerHTML = delivery === "pickup"
-                    ? "<strong>Jetzt bestellen. Abholung im Store:</strong><br>Heute im Agen Hannover. Bestellung bis 16:00."
-                    : "<strong>Lieferung nach Hause</strong><br>Versand innerhalb von 1 bis 3 Werktagen.";
+  /* ══ Produkte & Preise ══ */
+  const PRODUCTS = {
+    phone: {
+      name: "AgenPhone 1",
+      kicker: "Black. Titan. Ohne Tasten. Ab 949 €.",
+      title: "Dein neues AgenPhone 1.",
+      colorSoft: "Black.", colorHint: "Mattschwarz Titan.",
+      colorName: "Black Titan", colorSub: "Matt, nahtlos, ohne Tasten",
+      base: 949,
+      storage: [
+        { gb: 256, label: "256 GB", add: 0, sub: "Basismodell" },
+        { gb: 512, label: "512 GB", add: 150, sub: "Mehr Platz für Fotos und Videos" },
+        { gb: 1024, label: "1 TB", add: 350, sub: "Für Profis und Vielfilmer" }
+      ],
+      care: 129
+    },
+    tab: {
+      name: "AgenTab",
+      kicker: "Base Tablet. Ab 549 €, 256 GB.",
+      title: "Dein neues AgenTab.",
+      colorSoft: "Black.", colorHint: "Mattschwarz Aluminium.",
+      colorName: "Black Aluminium", colorSub: "Matt, nahtlose Kanten",
+      base: 549,
+      storage: [
+        { gb: 256, label: "256 GB", add: 0, sub: "Base Tablet" },
+        { gb: 512, label: "512 GB", add: 150, sub: "Mehr Platz für Apps und Medien" },
+        { gb: 1024, label: "1 TB", add: 350, sub: "Für Kreative und Profis" }
+      ],
+      care: 99
+    }
+  };
+  const SHIP = { pickup: 0, home: 9.9 };
+  const TRADE = { defekt: 50, gut: 150, sehr_gut: 250, neu: 350 };
+  const RATE_FACTOR = 62.39 / 949;   // 62,39 € / Monat bei 949 €, anteilig für andere Preise
+  const LAUNCH = new Date("2031-05-31T19:00:00+03:00").getTime();
 
-                document.getElementById("tradeFields").classList.toggle("show", brand !== "none");
-                document.getElementById("addrWrap").classList.toggle("show", delivery === "home");
-                orderForm.address.required = delivery === "home";
-            }
+  let lang = localStorage.getItem("agen-language") || "en";
+  let product = "phone";
+  const pad = n => String(n).padStart(2, "0");
+  const eur = n => new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(n);
 
-            orderForm.addEventListener("change", calc);
-            orderForm.addEventListener("input", calc);
+  /* ══ Sprache ══ */
+  function applyLanguage(next) {
+    lang = t[next] ? next : "en";
+    localStorage.setItem("agen-language", lang);
+    document.documentElement.lang = lang;
+    document.getElementById("languageSelect").value = lang;
+    const d = t[lang];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const v = d[el.dataset.i18n] ?? t.en[el.dataset.i18n];
+      if (typeof v === "string") el.innerHTML = v;
+    });
+    tick();
+  }
 
-            orderForm.addEventListener("submit", e => {
-                e.preventDefault();
-                if (!orderForm.reportValidity()) return;
-                const id = "AG-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-                const delivery = orderForm.delivery.value === "pickup"
-                    ? "Abholung im Agen Hannover"
-                    : "Lieferung nach " + orderForm.address.value.trim().split("\n")[0];
-                const done = document.getElementById("orderDone");
-                done.innerHTML = `Danke, ${orderForm.name.value.trim()}! Deine Demo-Bestellung <strong>${id}</strong> wurde erfasst.<br>${delivery}. Es wurde keine Zahlung ausgeführt.`;
-                done.classList.add("show");
-                done.scrollIntoView({ behavior: "smooth", block: "center" });
-            });
+  /* ══ Countdown ══ */
+  let lastSecs = null;
+  function tick() {
+    let ms = LAUNCH - Date.now();
+    if (ms < 0) ms = 0;
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5),
+          m = Math.floor(ms % 36e5 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+    const set = (id, v) => { const el = document.getElementById(id); if (el && el.textContent !== v) { el.textContent = v; el.parentElement.classList.remove("tick"); void el.parentElement.offsetWidth; el.parentElement.classList.add("tick"); } };
+    ["", "e"].forEach(p => {
+      set(p === "" ? "dDays" : "eDays", pad(d));
+      set(p === "" ? "dHours" : "eHours", pad(h));
+      set(p === "" ? "dMins" : "eMins", pad(m));
+      set(p === "" ? "dSecs" : "eSecs", pad(s));
+    });
+    const inline = document.getElementById("inlineCount");
+    if (inline) inline.textContent = t[lang].count_tpl(d, pad(h), pad(m), pad(s));
+    lastSecs = s;
+  }
+  setInterval(tick, 1000);
 
-            /* ══ Suche, Legal, Seitenwechsel ══ */
-            function toggleSearch() {
-                const p = document.getElementById("searchPanel");
-                p.classList.toggle("hidden");
-                if (!p.classList.contains("hidden"))
-                    setTimeout(() => document.getElementById("searchInput").focus(), 80);
-            }
+  /* ══ Store ══ */
+  const orderForm = document.getElementById("orderForm");
 
-            function openLegal(topic) {
-                const content = legalCopy[lang][topic] || legalCopy.en[topic];
-                document.getElementById("legalTitle").textContent = content.title;
-                document.getElementById("legalBody").innerHTML = content.body;
-                document.getElementById("legalModal").classList.add("open");
-                document.body.style.overflow = "hidden";
-            }
+  function buildStorageOptions() {
+    const wrap = document.getElementById("storageOpts");
+    const cfg = PRODUCTS[product];
+    wrap.innerHTML = cfg.storage.map((s, i) => `
+      <label class="card-opt">
+        <span><span class="name">${s.label}</span><span class="sub">${s.sub}</span></span>
+        <span class="price"><b class="amount" data-price-for="${s.gb}">—</b><small data-rate-for="${s.gb}"></small></span>
+        <span class="radio-dot"></span>
+        <input type="radio" name="storage" value="${s.gb}" ${i === 0 ? "checked" : ""}>
+      </label>`).join("");
+  }
 
-            function closeLegal() {
-                document.getElementById("legalModal").classList.remove("open");
-                document.body.style.overflow = "";
-            }
+  function setProduct(p) {
+    product = p;
+    const cfg = PRODUCTS[p];
+    document.querySelectorAll("#productSeg button").forEach(b => b.classList.toggle("active", b.dataset.product === p));
+    document.getElementById("productSeg").classList.toggle("right", p === "tab");
+    document.getElementById("storePreview").classList.toggle("is-tab", p === "tab");
+    document.getElementById("storeTitle").innerHTML = `${cfg.title} <span class="soft">Genau so, wie du es willst.</span>`;
+    document.getElementById("storeKicker").textContent = cfg.kicker;
+    document.getElementById("colorSoft").textContent = cfg.colorSoft;
+    document.getElementById("colorHint").textContent = cfg.colorHint;
+    document.getElementById("colorName").textContent = cfg.colorName;
+    document.getElementById("colorSub").textContent = cfg.colorSub;
+    document.getElementById("careLabel").textContent = eur(cfg.care);
+    document.getElementById("lDeviceName").textContent = cfg.name;
+    buildStorageOptions();
+    calc();
+  }
 
-            function showPage() {
-                const hash = location.hash || "#event";
-                const isStore = hash === "#store";
-                const isPhone = hash.indexOf("#phone") === 0;
+  function swapAmount(el, text) {
+    if (el.textContent === text) return;
+    el.classList.add("swap");
+    setTimeout(() => { el.textContent = text; el.classList.remove("swap"); }, 150);
+  }
 
-                document.getElementById("storePage").hidden = !isStore;
-                document.getElementById("phonePage").hidden = !isPhone;
-                document.getElementById("eventPage").hidden = isStore || isPhone;
+  function calc() {
+    const cfg = PRODUCTS[product];
+    const storageGb = Number(orderForm.storage?.value || cfg.storage[0].gb);
+    const storageItem = cfg.storage.find(s => s.gb === storageGb) || cfg.storage[0];
+    const brand = orderForm.brand.value;
+    const cond = orderForm.cond.value;
+    const care = orderForm.care.value === "care";
+    const delivery = orderForm.delivery.value;
+    const pay = orderForm.pay.value;
 
-                document.getElementById("navStore").classList.toggle("current", isStore);
-                document.getElementById("navPhone").classList.toggle("current", isPhone);
-                document.getElementById("searchPanel").classList.add("hidden");
-                document.querySelectorAll(".reveal").forEach(el => el.classList.remove("on"));
+    const device = cfg.base + storageItem.add;
+    const careCost = care ? cfg.care : 0;
+    const ship = SHIP[delivery];
+    const trade = brand === "none" ? 0 : (TRADE[cond] || 0);
+    const total = Math.max(0, device + careCost + ship - trade);
+    const monthly = Math.round(total * RATE_FACTOR * 100) / 100;
 
-                if (isStore || hash === "#phone" || hash === "#event") {
-                    window.scrollTo({ top: 0, behavior: "auto" });
-                } else {
-                    setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
-                }
-                observeReveals();
-                calc();
-            }
+    cfg.storage.forEach(s => {
+      const price = cfg.base + s.add;
+      const pEl = document.querySelector(`[data-price-for="${s.gb}"]`);
+      const rEl = document.querySelector(`[data-rate-for="${s.gb}"]`);
+      if (pEl) pEl.textContent = eur(price);
+      if (rEl) rEl.textContent = `oder ${eur(Math.round(price * RATE_FACTOR * 100) / 100)}/Monat`;
+    });
 
-            let observer;
-            function observeReveals() {
-                if (observer) observer.disconnect();
-                observer = new IntersectionObserver(entries => entries.forEach(e => {
-                    if (e.isIntersecting) {
-                        e.target.classList.add("on");
-                        observer.unobserve(e.target);
-                    }
-                }), { threshold: .12 });
-                document.querySelectorAll(".reveal:not(.on)").forEach(el => observer.observe(el));
-            }
+    document.getElementById("sumModel").textContent = `${cfg.name} · ${storageItem.label} · ${cfg.colorName}`;
+    swapAmount(document.getElementById("sumTotal"), eur(total));
+    swapAmount(document.getElementById("sumRate"), pay === "finance"
+      ? `oder ${eur(monthly)}/Monat bei 24 Raten mit 0 % eff. Zins p. a.`
+      : "Einmalzahlung");
+    document.getElementById("lDevice").textContent = eur(device);
+    document.getElementById("lCare").textContent = eur(careCost);
+    document.getElementById("lShip").textContent = eur(ship);
+    document.getElementById("lTrade").textContent = trade ? "−" + eur(trade) : eur(0);
+    document.getElementById("lTotal").textContent = eur(total);
+    swapAmount(document.getElementById("payRate"), `${eur(monthly)}/Monat`);
+    swapAmount(document.getElementById("payOnce"), eur(total));
 
-            document.getElementById("languageSelect").addEventListener("change", e => applyLanguage(e.target.value));
-            addEventListener("hashchange", showPage);
-            addEventListener("keydown", e => {
-                if (e.key === "Escape") {
-                    document.getElementById("searchPanel").classList.add("hidden");
-                    closeLegal();
-                }
-            });
+    document.getElementById("pickupBox").innerHTML = delivery === "pickup"
+      ? "<strong>Jetzt bestellen. Abholung im Store:</strong><br>Heute im Agen Hannover. Bestellung bis 16:00."
+      : "<strong>Lieferung nach Hause</strong><br>Versand innerhalb von 1 bis 3 Werktagen.";
 
-            applyLanguage(lang);
-            showPage();
-        </script>
-    </body>
+    document.getElementById("tradeFields").classList.toggle("show", brand !== "none");
+    document.getElementById("addrWrap").classList.toggle("show", delivery === "home");
+    orderForm.address.required = delivery === "home";
+  }
+
+  document.querySelectorAll("#productSeg button").forEach(b => b.addEventListener("click", () => setProduct(b.dataset.product)));
+  orderForm.addEventListener("change", calc);
+  orderForm.addEventListener("input", calc);
+
+  orderForm.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!orderForm.reportValidity()) return;
+    const id = "AG-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    const delivery = orderForm.delivery.value === "pickup"
+      ? "Abholung im Agen Hannover"
+      : "Lieferung nach " + orderForm.address.value.trim().split("\n")[0];
+    const done = document.getElementById("orderDone");
+    done.innerHTML = `Danke, ${orderForm.name.value.trim()}! Deine Demo-Bestellung <strong>${id}</strong> für ${PRODUCTS[product].name} wurde erfasst.<br>${delivery}. Es wurde keine Zahlung ausgeführt.`;
+    done.classList.add("show");
+    done.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  /* ══ Suche / Legal ══ */
+  function toggleSearch() {
+    const p = document.getElementById("searchPanel");
+    p.classList.toggle("hidden");
+    if (!p.classList.contains("hidden")) setTimeout(() => document.getElementById("searchInput").focus(), 80);
+  }
+  function openLegal(topic) {
+    const c = legalCopy[topic];
+    document.getElementById("legalTitle").textContent = c.title;
+    document.getElementById("legalBody").innerHTML = c.body;
+    document.getElementById("legalModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLegal() {
+    document.getElementById("legalModal").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  /* ══ Seitenwechsel per Hash ══ */
+  let observer;
+  function observeReveals() {
+    if (observer) observer.disconnect();
+    observer = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("on"); observer.unobserve(e.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll(".reveal:not(.on)").forEach(el => observer.observe(el));
+  }
+
+  function showPage() {
+    const hash = location.hash || "#event";
+    const isStore = hash === "#store";
+    const isPhone = hash.indexOf("#phone") === 0;
+    const isTab = hash.indexOf("#tab") === 0;
+    const isEvent = !isStore && !isPhone && !isTab;
+
+    document.getElementById("storePage").hidden = !isStore;
+    document.getElementById("phonePage").hidden = !isPhone;
+    document.getElementById("tabPage").hidden = !isTab;
+    document.getElementById("eventPage").hidden = !isEvent;
+    document.getElementById("topStrip").hidden = !isEvent;
+
+    document.getElementById("navHome").classList.toggle("current", isEvent);
+    document.getElementById("navStore").classList.toggle("current", isStore);
+    document.getElementById("navPhone").classList.toggle("current", isPhone);
+    document.getElementById("navTab").classList.toggle("current", isTab);
+    document.getElementById("searchPanel").classList.add("hidden");
+    document.querySelectorAll(".reveal").forEach(el => el.classList.remove("on"));
+
+    if (isStore) {
+      setProduct(product);
+      window.scrollTo({ top: 0, behavior: "auto" });
+    } else if (hash === "#event" || hash === "#phone" || hash === "#tab" || !hash) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    } else {
+      setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+    }
+    observeReveals();
+    tick();
+  }
+
+  document.getElementById("languageSelect").addEventListener("change", e => applyLanguage(e.target.value));
+  addEventListener("hashchange", showPage);
+  addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      document.getElementById("searchPanel").classList.add("hidden");
+      closeLegal();
+    }
+  });
+
+  applyLanguage(lang);
+  setProduct("phone");
+  showPage();
+</script>
+</body>
 </html>
